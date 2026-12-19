@@ -1,0 +1,19 @@
+# Brief: Parley
+- **App:** a live, two-way speech translator. Pick two languages; Parley listens, detects which of the two is being spoken on each utterance, and shows live captions with the translation underneath. Face-to-face mode splits the screen so the other person reads their side upright.
+- **Audience:** travellers and people living abroad who need to talk to someone in another language right now (pharmacy, landlord, doctor, taxi). Used one-handed on a phone, often held out between two people.
+- **Surfaces:** mobile only. Build: Expo (React Native) — one codebase ships the web app (Expo web) and the Android APK (EAS build).
+- **Screens:**
+  - Tabs: **Live** (hero head: the language pair English ⇄ Polish, auto-detect on, lit "Start listening"; then quick actions and recent phrases), **Profile** (identity + stats trio, settings).
+  - Pushed: **Session** (`.screen.feature` live screen: rolling captions tagged with the detected language, original + translation; segmented Captions / Face-to-face; End session in the action bar).
+  - Sheet: **Languages** (detents 60 88): pick "You speak" and "They speak".
+  - Payoff: **Session summary** (duration, lines captioned, language switches detected).
+- **Content:** owner Vishal Vijayakumar, living in Kraków. Default pair English ⇄ Polish. Sample conversation at a pharmacy (Apteka Gemini, ul. Floriańska): asking for something for a sore throat, dosage, price 18,90 zł.
+- **Palette:** indigo-hour
+- **Likes:** calm, very large readable captions. **Dislikes:** gamified badges.
+- **Existing look:** none (empty repo).
+- **Reference app:** switchback (phone-first start / live / finish flow with a feature live screen and payoff). Live tab ← its Today tab; Session ← its live workout `.screen.feature`; Summary ← its finish payoff; Profile ← its Profile. Different: the live screen streams text captions instead of stats, and Face-to-face flips half the screen.
+- **Core behaviour (owner, 19 Dec):** two-way live captioning. English speech is captioned in Polish, Polish speech in English. The big caption is always the translation, streamed while the person is still talking (about one word behind). The words actually heard sit small underneath. Latency is the top priority: show the lag on screen, never wait for the end of a sentence to translate.
+- **Tabs:** two (Live, Profile). The owner dropped History, so this is below vdesign's usual 3–5 tabs.
+- **Luminary per screen:** Live = Start listening · Profile = none (settings only) · Session = Pause/Resume · Summary = Save transcript · Languages sheet = Use X ⇄ Y.
+- **Status:** approved 2026-12-19 (owner: "deploy to Vercel once done"). Palette indigo-hour.
+- **Speech stack (owner, 19 Dec):** Vercel AI Gateway. elevenlabs/scribe-v2-realtime streaming STT, Claude Haiku via gateway for streaming translation + language detection. No text-to-speech (owner, 19 Dec): the build drops Repeat, read-aloud and the tap-to-say phrasebook; all effort goes to low-latency speech-to-text and live translated captions.

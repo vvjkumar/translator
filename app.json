@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Parley",
+    "slug": "parley",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.parley.live"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#28213c",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.parley.live",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "Parley",
+      "shortName": "Parley",
+      "themeColor": "#28213c",
+      "backgroundColor": "#eff2fe"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Parley listens to the conversation so it can caption and translate it live."
+        }
+      ]
+    ],
+    "scheme": "parley",
+    "backgroundColor": "#1d1225",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

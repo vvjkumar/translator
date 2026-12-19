@@ -1,0 +1,63 @@
+/* vdesign round 3 kit: stage.css, pairs with stage.js. Landing-page motion and photo frames.
+   Keep landing wrappers on overflow-x: clip (never hidden): hidden breaks position: sticky. */
+
+/* Split text: each word sits in a mask; descenders get room. */
+[data-split] .sw { display: inline-block; white-space: nowrap; }
+[data-split] .sm { display: inline-block; overflow: clip; vertical-align: top; padding: 0.06em 0.02em 0.12em; margin: -0.06em -0.02em -0.12em; }
+[data-split] .si { display: inline-block; will-change: transform; transform-origin: 0 100%; }
+[data-scrub-text] .sw, [data-scrub-text] .sm { display: inline; }
+[data-scrub-text] .si { transition: opacity 0.18s linear; }
+
+/* Unveil: the frame clips, the image settles. */
+[data-unveil] { overflow: hidden; }
+[data-unveil] img, [data-unveil] video { will-change: transform; }
+[data-zoom] { overflow: hidden; will-change: clip-path; }
+[data-zoom] img, [data-zoom] video, [data-zoom] .zoom-inner { will-change: transform; }
+
+/* Marquee */
+[data-marquee] { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.mq-track { display: flex; width: max-content; gap: var(--mq-gap, 16px); animation: mq var(--mq-dur, 40s) linear infinite; }
+.mq-track > * { flex: none; }
+[data-marquee]:hover .mq-track { animation-play-state: paused; }
+@keyframes mq { to { transform: translateX(calc(-50% - var(--mq-gap, 16px) / 2)); } }
+
+/* Pointer */
+.tilt { transition: transform 0.5s var(--ease-out); transform-style: preserve-3d; will-change: transform; }
+.magnetic { transition: translate 0.45s var(--ease-out); }
+
+/* Horizontal pinned scroll: <section data-hscroll style="height: 300vh"><div class="hs-sticky"><div class="hs-track">… */
+[data-hscroll] { position: relative; }
+.hs-sticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.hs-track { display: flex; gap: 20px; width: max-content; will-change: transform; }
+
+/* Stacking cards */
+[data-stack] { display: grid; gap: 28px; }
+.stack-card { position: sticky; top: var(--stack-top, 96px); transform-origin: 50% 0; --sink: 0;
+  scale: calc(1 - var(--sink) * 0.06); filter: brightness(calc(1 - var(--sink) * 0.18)); transition: none; }
+
+/* Pinned stage helper: <section data-progress="pin" style="height: 300vh"><div class="pin">… */
+.pin { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+
+/* Smart nav */
+[data-smart-nav] { transition: translate 0.45s var(--ease-out), background-color 0.3s, box-shadow 0.3s; }
+[data-smart-nav].is-hidden { translate: 0 -120%; }
+
+/* Photos. A frame with a tonal fallback, so a slow or missing photo still reads as a flat plane of the palette.
+   <figure class="ph"><img src="…" alt="…" loading="lazy"></figure>
+   .ph.toned   lays a thin wash of the feature tone over the photo so it sits inside the palette.
+   .ph.shade   darkens the bottom for text set on the photo (use .ph-cap for that text). .ph.scrim still works as an alias. */
+.ph { position: relative; overflow: hidden; border-radius: var(--r-card); background: var(--muted); margin: 0; isolation: isolate; }
+.ph > img, .ph > video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease-out); }
+.ph > img.is-loaded, .ph > video { opacity: 1; }
+.ph.toned::after { content: ""; position: absolute; inset: 0; background: var(--feature); mix-blend-mode: color; opacity: 0.22; pointer-events: none; z-index: 1; }
+/* .scrim is also the kit's dialog backdrop (fixed, opacity 0): undo that on photo frames. .shade is the same effect without the clash. */
+.ph.scrim { position: relative; inset: auto; z-index: auto; opacity: 1; background: var(--muted); }
+.ph.scrim::before, .ph.shade::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in oklch, var(--feature) 88%, transparent) 0%, color-mix(in oklch, var(--feature) 30%, transparent) 42%, transparent 70%); }
+.ph-cap { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; color: var(--on-feature); }
+
+.stage-reduce .tilt, .stage-reduce .magnetic { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+  .stack-card { scale: 1; filter: none; }
+}

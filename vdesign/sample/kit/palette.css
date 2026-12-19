@@ -1,0 +1,74 @@
+/* vdesign round 4 kit: palette switcher. Built by kit/palette.js; styled with theme tokens only,
+   so the panel re-themes with the palette it applies. */
+
+.palette-panel {
+  position: fixed; z-index: 96; left: 12px; bottom: 76px;
+  box-sizing: border-box; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+  display: grid; gap: 12px; padding: 14px;
+  border-radius: var(--r-card); background: var(--card); color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-float);
+  font-family: var(--font-sans); font-size: 13px; letter-spacing: var(--body-track);
+  opacity: 0; transform: translateY(8px) scale(.98); transform-origin: 50% 100%;
+  transition: opacity var(--m-base) var(--ease-out), transform var(--m-slow) var(--ease-out);
+}
+.palette-panel[data-open] { opacity: 1; transform: none; }
+.palette-panel[hidden] { display: none; }
+.palette-panel :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Presets */
+.pp-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pp-preset {
+  min-height: 56px; padding: 6px; border: 0; border-radius: var(--r-in); background: var(--muted); color: inherit;
+  display: grid; justify-items: center; align-content: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.2;
+  text-align: center; cursor: pointer; box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow var(--m-base), background-color var(--m-base);
+}
+.pp-preset:hover { background: var(--accent); }
+.pp-preset[aria-pressed="true"] { background: var(--card); box-shadow: inset 0 0 0 2px var(--primary); }
+.pp-swatches { display: flex; }
+.pp-swatches i { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--border-strong); }
+.pp-swatches i + i { margin-left: -6px; }
+.pp-name { overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Harmony and buttons */
+.pp-row { display: flex; gap: 8px; align-items: center; }
+.pp-row:has(.pp-seg) { flex-wrap: wrap; }
+.pp-row:has(.pp-seg) > .pp-btn { flex: 1 0 100%; }
+.pp-seg { flex: 1 0 100%; min-width: 0; display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--muted); }
+.pp-seg > button {
+  flex: 1 1 auto; min-height: 36px; padding: 0 6px; border: 0; border-radius: 999px; background: none; color: var(--muted-foreground);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background-color var(--m-base), color var(--m-base);
+}
+.pp-seg > button:hover { color: var(--foreground); }
+.pp-seg > button[aria-checked="true"] { background: var(--card); color: var(--foreground); }
+.pp-btn {
+  min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--muted); color: var(--foreground);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--m-base), transform var(--m-fast) var(--ease-out);
+}
+.pp-btn i { font-size: 16px; }
+.pp-btn:hover { background: var(--accent); }
+.pp-btn:active { transform: scale(.97); }
+.pp-btn.pp-primary { background: var(--primary); color: var(--primary-foreground); }
+.pp-btn.pp-primary:hover { background: color-mix(in oklch, var(--primary) 90%, var(--foreground)); }
+.pp-foot .pp-btn { flex: 1; }
+
+/* Sliders */
+.pp-sliders { display: grid; gap: 4px; }
+.pp-slider { display: grid; gap: 0; }
+.pp-slider-head { display: flex; justify-content: space-between; font-weight: 600; }
+.pp-slider-head output { color: var(--muted-foreground); font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.palette-panel .slider { height: 36px; }
+
+/* Switches */
+.pp-switches { display: grid; gap: 2px; }
+.pp-switch { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; cursor: pointer; }
+
+/* Fallback entry point on a page with no dock */
+.palette-fab {
+  position: fixed; z-index: 95; right: 16px; bottom: 16px; width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: var(--foreground); color: var(--background); display: grid; place-items: center; font-size: 20px; cursor: pointer;
+  box-shadow: var(--shadow-float);
+}
+.palette-fab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

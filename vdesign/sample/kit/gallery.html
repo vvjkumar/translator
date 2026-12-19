@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vdesign: component gallery</title>
+<!-- Every component and motion in the shared kit, on one page. -->
+<script>document.documentElement.dataset.theme = (() => { try { return localStorage.getItem('vd3-theme'); } catch (e) {} })() || 'dawn';</script>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../vendor/remixicon.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="palette.css">
+<script src="palette.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .g-wrap { width: min(1240px, 100% - 48px); margin-inline: auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding: 56px 0 140px; }
+  .g-nav { position: sticky; top: 32px; align-self: start; display: grid; gap: 2px; }
+  .g-nav a { padding: 7px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 500; color: var(--muted-foreground); transition: background-color var(--t-2), color var(--t-2); }
+  .g-nav a:hover { color: var(--foreground); background: var(--muted); }
+  .g-head { margin-bottom: 56px; display: grid; gap: 18px; }
+  .g-sec { padding: 40px 0; box-shadow: inset 0 1px 0 var(--border); display: grid; gap: 22px; scroll-margin-top: 16px; }
+  .g-sec > header { display: flex; align-items: baseline; gap: 14px; }
+  .g-demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .g-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .g-note { font-size: 13px; color: var(--muted-foreground); max-width: 60ch; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+  .swatch { display: grid; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); }
+  .swatch i { height: 64px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border); display: block; }
+  .g-phone { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+  .g-phone .phone { --phone-scale: .82 !important; }
+  /* Phone tier demo: layout for the demo content only (the components themselves come from kit.css). */
+  .gp-search-row { gap: 8px; margin-bottom: 4px; }
+  .gp-title { margin-top: 20px; }
+  .gp-lede { margin-top: 8px; }
+  .gp-copy { margin-top: 4px; }
+  .gp-hint { font-size: 15px; margin-bottom: 8px; }
+  .gp-pages { display: flex; height: 180px; border-radius: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gp-pages::-webkit-scrollbar { display: none; }
+  .gp-pages > svg { flex: 0 0 100%; height: 100%; scroll-snap-align: center; }
+  .gp-dots { margin-top: 12px; }
+  .gp-field { margin-top: 24px; }
+  .gp-checks { display: grid; padding-inline: 4px; }
+  .gp-sheet-note { font-size: 15px; margin-bottom: 16px; }
+  .gp-c-gap { margin-top: 24px; }
+  @media (max-width: 860px) { .g-phone .phone { --phone-scale: .74 !important; } }
+  @media (max-width: 860px) { .g-wrap { grid-template-columns: 1fr; gap: 0; } .g-nav { display: none; } }
+</style>
+</head>
+<body data-title="Gallery">
+
+<div class="g-wrap">
+  <nav class="g-nav" aria-label="Sections">
+    <a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#fields">Fields</a><a href="#choice">Choice controls</a>
+    <a href="#nav">Segments and tabs</a><a href="#tags">Chips and badges</a><a href="#surfaces">Cards and stats</a><a href="#feedback">Feedback</a>
+    <a href="#overlays">Overlays</a><a href="#disclosure">Disclosure</a><a href="#table">Table</a><a href="#calendar">Calendar</a>
+    <a href="#charts">Charts</a><a href="#prose">Prose</a><a href="#phone">Phone tier</a>
+  </nav>
+
+  <main>
+    <header class="g-head" data-reveal>
+      <p class="eyebrow">vdesign, round 3 / shared kit</p>
+      <h1 class="display">Every piece,<br>in one place.</h1>
+      <p class="lede">The five apps are all built from this kit. Flat planes of tone, one point of light, and motion that settles quickly. Try everything: it all responds.</p>
+    </header>
+
+    <section class="g-sec" id="color">
+      <header><h2 class="h2">Color</h2><span class="eyebrow">tone carries depth</span></header>
+      <div class="swatches" data-reveal>
+        <div class="swatch"><i style="background:var(--background)"></i>ground</div>
+        <div class="swatch"><i style="background:var(--card)"></i>card</div>
+        <div class="swatch"><i style="background:var(--muted)"></i>muted</div>
+        <div class="swatch"><i style="background:var(--accent)"></i>accent</div>
+        <div class="swatch"><i style="background:var(--border-strong)"></i>edge</div>
+        <div class="swatch"><i style="background:var(--chart-2)"></i>mid</div>
+        <div class="swatch"><i style="background:var(--primary)"></i>primary</div>
+        <div class="swatch"><i style="background:var(--feature)"></i>feature</div>
+        <div class="swatch"><i style="background:var(--luminary)"></i>luminary</div>
+        <div class="swatch"><i style="background:var(--ember)"></i>ember</div>
+        <div class="swatch"><i style="background:var(--caution)"></i>caution</div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="type">
+      <header><h2 class="h2">Type</h2><span class="eyebrow">Montserrat, Space Mono for labels</span></header>
+      <div class="stack" style="gap:18px" data-reveal>
+        <p class="display">Know what you can spend.</p>
+        <p class="h1">A calmer way to plan the week</p>
+        <p class="h2">Section heading, tight and heavy</p>
+        <p class="h3">Card heading</p>
+        <p class="lede">Lede copy sits at a comfortable measure and stays quiet next to the headline it supports.</p>
+        <div class="row" style="gap:28px"><span class="figure xl" data-count="84912" data-prefix="$">$84,912</span><span class="figure" data-count="1284.6" data-decimals="2" data-prefix="$">$1,284.60</span><span class="eyebrow">figures count up when seen</span></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="buttons">
+      <header><h2 class="h2">Buttons</h2><span class="eyebrow">the ledge: press one</span></header>
+      <div class="g-demo">
+        <button class="btn primary lg">Start free</button>
+        <button class="btn primary"><i class="ri-add-line"></i>New project</button>
+        <button class="btn secondary">Secondary</button>
+        <button class="btn luminary">Luminary</button>
+        <button class="btn danger">Delete</button>
+        <button class="btn outline">Outline</button>
+        <button class="btn ghost">Ghost</button>
+        <button class="btn link">Text link</button>
+      </div>
+      <div class="g-demo">
+        <button class="btn primary sm">Small</button>
+        <button class="btn secondary sm"><i class="ri-filter-3-line"></i>Filter</button>
+        <button class="btn primary icon" aria-label="Add" data-tip="Add"><i class="ri-add-line"></i></button>
+        <button class="icon-btn filled" aria-label="Search" data-tip="Search"><i class="ri-search-line"></i></button>
+        <button class="icon-btn" aria-label="More" data-tip="More"><i class="ri-more-2-fill"></i></button>
+        <button class="btn primary" id="g-busy">Save changes</button>
+        <button class="btn primary" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section class="g-sec" id="fields">
+      <header><h2 class="h2">Fields</h2><span class="eyebrow">tone, not outline, until focus</span></header>
+      <div class="g-grid">
+        <label class="field"><span class="label">Name</span><input class="input" placeholder="Ada Okafor"><span class="help">As it appears on your account.</span></label>
+        <label class="field"><span class="label">Search</span><span class="input-group"><i class="ri-search-line"></i><input class="input" placeholder="Search stays"><span class="kbd">/</span></span></label>
+        <label class="field"><span class="label">Email</span><input class="input" id="g-email" value="ada@example" aria-invalid="true"><span class="error">Enter a full email address.</span><span class="help">We only use it for receipts.</span></label>
+        <div class="field"><span class="label">Plan</span>
+          <div class="select" data-select style="display:block">
+            <button class="select-trigger"><span>Choose a plan</span><i class="ri-arrow-down-s-line"></i></button>
+            <div class="menu"><button class="menu-item" data-value="solo">Solo</button><button class="menu-item" data-value="team" aria-selected="true">Team</button><button class="menu-item" data-value="org">Organisation</button></div>
+          </div>
+        </div>
+        <label class="field" style="grid-column:1/-1"><span class="label">Notes</span><textarea class="textarea" placeholder="Anything the host should know"></textarea></label>
+      </div>
+    </section>
+
+    <section class="g-sec" id="choice">
+      <header><h2 class="h2">Choice controls</h2></header>
+      <div class="g-grid">
+        <div class="stack">
+          <label class="check"><input type="checkbox" checked><span class="box"></span>Weekly summary</label>
+          <label class="check"><input type="checkbox"><span class="box"></span>Product updates</label>
+          <label class="radio"><input type="radio" name="g-r" checked><span class="box"></span>Kilometres</label>
+          <label class="radio"><input type="radio" name="g-r"><span class="box"></span>Miles</label>
+        </div>
+        <div class="stack">
+          <div class="row between"><span>Live tracking</span><label class="switch"><input type="checkbox" checked aria-label="Live tracking"><span class="track"></span></label></div>
+          <div class="row between"><span>Quiet hours</span><label class="switch"><input type="checkbox" aria-label="Quiet hours"><span class="track"></span></label></div>
+          <div class="row between"><span>Guests</span><div class="stepper" data-stepper data-min="1" data-max="8" data-value="2"><button data-step="-1" aria-label="Fewer"><i class="ri-subtract-line"></i></button><output>2</output><button data-step="1" aria-label="More"><i class="ri-add-line"></i></button></div></div>
+        </div>
+        <div class="stack">
+          <div class="row between"><span class="label">Budget per night</span><span class="mono small" id="g-slider-out">$240</span></div>
+          <input class="slider" type="range" min="80" max="600" value="240" id="g-slider" aria-label="Budget per night">
+        </div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="nav">
+      <header><h2 class="h2">Segments and tabs</h2><span class="eyebrow">the pill and the ink slide</span></header>
+      <div class="g-demo">
+        <div class="seg" data-seg><button data-value="1m">1M</button><button data-value="3m" aria-selected="true">3M</button><button data-value="1y">1Y</button><button data-value="all">All</button></div>
+        <div class="seg lg" data-seg><button data-value="board"><i class="ri-layout-column-line"></i>Board</button><button data-value="list"><i class="ri-list-check"></i>List</button><button data-value="cal"><i class="ri-calendar-line"></i>Calendar</button></div>
+      </div>
+      <div>
+        <div class="tabs" data-tabs><button data-tab="a">Overview</button><button data-tab="b">Activity</button><button data-tab="c">Members</button><button data-tab="d">Settings</button></div>
+        <div style="padding-top:18px">
+          <p data-panel="a" class="muted">Overview panel. Switching tabs fades the next panel up a few pixels.</p>
+          <p data-panel="b" class="muted" hidden>Activity panel.</p>
+          <p data-panel="c" class="muted" hidden>Members panel.</p>
+          <p data-panel="d" class="muted" hidden>Settings panel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="tags">
+      <header><h2 class="h2">Chips, badges, avatars</h2></header>
+      <div class="g-demo">
+        <button class="chip" data-toggle aria-pressed="true"><i class="ri-fire-line"></i>Hot tub</button>
+        <button class="chip" data-toggle aria-pressed="false">Lakeside</button>
+        <button class="chip" data-toggle aria-pressed="false">Dog friendly</button>
+        <span class="chip sm">design<button data-remove aria-label="Remove"><i class="ri-close-line"></i></button></span>
+        <span class="chip sm">q4<button data-remove aria-label="Remove"><i class="ri-close-line"></i></button></span>
+      </div>
+      <div class="g-demo">
+        <span class="badge">Draft</span><span class="badge pos"><i class="ri-arrow-right-up-line"></i>12.4%</span><span class="badge warn"><i class="ri-arrow-right-down-line"></i>4.1%</span>
+        <span class="badge caution">At risk</span><span class="badge solid">New</span><span class="badge lum">Recommended</span><span class="badge outline">v2.1</span>
+        <span class="row" style="gap:6px"><span class="dot pos live"></span><span class="small">Live</span></span>
+        <span class="kbd">⌘</span><span class="kbd">K</span>
+      </div>
+      <div class="g-demo">
+        <span class="avatar lg t3">AO</span><span class="avatar t2">JM</span><span class="avatar sm">RK</span>
+        <span class="avatar-group"><span class="avatar t3">AO</span><span class="avatar t2">JM</span><span class="avatar t4">SL</span><span class="avatar">+4</span></span>
+      </div>
+    </section>
+
+    <section class="g-sec" id="surfaces">
+      <header><h2 class="h2">Cards and stats</h2><span class="eyebrow">one featured block per view</span></header>
+      <div class="g-grid" data-reveal>
+        <div class="card stat feature"><span class="stat-label">Safe to spend</span><span class="figure" data-count="1284.6" data-decimals="2" data-prefix="$">$1,284.60</span><div class="stat-foot">Through Dec 31</div><button class="btn primary sm" style="justify-self:start">Move money</button></div>
+        <div class="card stat"><span class="stat-label">Spent this month</span><span class="figure" data-count="3207.44" data-decimals="2" data-prefix="$">$3,207.44</span><div class="stat-foot"><span class="badge warn"><i class="ri-arrow-right-up-line"></i>4.1%</span>vs November</div></div>
+        <div class="card stat hoverable"><span class="stat-label">Weekly distance</span><span class="figure"><span id="g-tick" data-suffix=" km" data-decimals="1">42.5 km</span></span><div class="stat-foot"><button class="btn secondary sm" id="g-tick-btn">Log a run</button></div></div>
+        <div class="card stat"><span class="stat-label">Storage</span><span class="figure">68%</span><div class="meter" style="--v:68%"><span></span></div><div class="stat-foot">34 of 50 GB</div></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="feedback">
+      <header><h2 class="h2">Feedback</h2></header>
+      <div class="g-demo">
+        <button class="btn secondary" id="g-toast">Show a toast</button>
+        <button class="btn secondary" id="g-toast-undo">Toast with undo</button>
+        <button class="btn secondary" id="g-load">Reload this card</button>
+        <div class="sun-loader" role="status" aria-label="Loading"><i></i></div>
+        <div class="ring" id="g-ring"><span class="ring-label"><b class="num">72%</b></span></div>
+      </div>
+      <div class="g-grid">
+        <div class="card" id="g-loadbox" data-state="ready">
+          <div data-when="loading" class="stack"><div class="skeleton" style="height:14px;width:40%"></div><div class="skeleton" style="height:34px;width:70%"></div><div class="skeleton" style="height:12px"></div><div class="skeleton" style="height:12px;width:82%"></div></div>
+          <div data-when="ready" class="stack"><span class="stat-label">Net worth</span><span class="figure">$84,912</span><p class="muted small">Skeletons are flat tone with a slow sweep. Content rises in when it lands.</p></div>
+        </div>
+        <div class="stack">
+          <div class="alert"><i class="ri-information-line"></i><div><b>Sync paused.</b> We will retry in a minute.</div></div>
+          <div class="alert caution"><i class="ri-timer-line"></i><div><b>Two stops are running late.</b> Route 14 needs a look.</div></div>
+          <div class="alert warn"><i class="ri-error-warning-line"></i><div><b>Payment failed.</b> Update your card to keep the booking.</div></div>
+        </div>
+        <div class="card inset empty"><div class="empty-art"><i class="ri-inbox-2-line"></i></div><h3 class="h4">Nothing here yet</h3><p class="muted small">Tasks you are assigned will land here.</p><button class="btn primary sm">Create a task</button></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="overlays">
+      <header><h2 class="h2">Overlays</h2><span class="eyebrow">a strong edge and a scrim</span></header>
+      <div class="g-demo">
+        <button class="btn primary" data-opens="#g-dialog">Open dialog</button>
+        <button class="btn secondary" data-opens="#g-sheet">Open side sheet</button>
+        <button class="btn secondary" data-menu="#g-menu">Menu<i class="ri-arrow-down-s-line"></i></button>
+        <button class="btn secondary" data-menu="#g-pop">Popover</button>
+        <button class="btn ghost" data-menu="#g-hover" data-hover>Hover card</button>
+        <button class="btn outline" data-command><i class="ri-command-line"></i>Command palette<span class="kbd">⌘K</span></button>
+        <button class="icon-btn filled" data-tip="Tooltips wait a beat" aria-label="Info"><i class="ri-information-line"></i></button>
+      </div>
+    </section>
+
+    <section class="g-sec" id="disclosure">
+      <header><h2 class="h2">Disclosure and wayfinding</h2></header>
+      <div class="accordion" data-single>
+        <div class="acc-item" data-open><button class="acc-head">Can I change plans later?<i class="ri-add-line"></i></button><div class="acc-body"><div>Yes. Upgrades apply at once and downgrades apply at the next billing date.</div></div></div>
+        <div class="acc-item"><button class="acc-head">Is there a free tier?<i class="ri-add-line"></i></button><div class="acc-body"><div>Solo is free for one person with up to three projects.</div></div></div>
+        <div class="acc-item"><button class="acc-head">Where is my data stored?<i class="ri-add-line"></i></button><div class="acc-body"><div>In the region you choose when you create the workspace.</div></div></div>
+      </div>
+      <div class="g-demo" style="gap:28px">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#">Workspace</a><i class="ri-arrow-right-s-line"></i><a href="#">Projects</a><i class="ri-arrow-right-s-line"></i><span>Website refresh</span></nav>
+        <ol class="steps"><li data-state="done">Dates</li><li data-state="current">Details</li><li>Payment</li></ol>
+        <div class="pagination"><button aria-label="Previous" disabled><i class="ri-arrow-left-s-line"></i></button><button aria-current="page">1</button><button>2</button><button>3</button><button aria-label="Next"><i class="ri-arrow-right-s-line"></i></button></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="table">
+      <header><h2 class="h2">Table</h2><span class="eyebrow">click a heading to sort</span></header>
+      <div class="card" style="padding:8px 12px">
+        <table class="table" data-table>
+          <thead><tr><th data-sort>Vehicle</th><th data-sort>Driver</th><th data-sort>Status</th><th data-sort class="num">Stops</th><th data-sort class="num">ETA</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">VAN-204</td><td>Imani Reyes</td><td><span class="badge pos">On time</span></td><td class="num">14</td><td class="num" data-v="1012">10:12</td></tr>
+            <tr><td class="mono">VAN-118</td><td>Tomas Lindqvist</td><td><span class="badge caution">At risk</span></td><td class="num">9</td><td class="num" data-v="1048">10:48</td></tr>
+            <tr><td class="mono">TRK-031</td><td>Priya Nambiar</td><td><span class="badge warn">Late</span></td><td class="num">22</td><td class="num" data-v="1130">11:30</td></tr>
+            <tr><td class="mono">VAN-077</td><td>Caleb Osei</td><td><span class="badge">Idle</span></td><td class="num">0</td><td class="num" data-v="0">n/a</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="g-sec" id="calendar">
+      <header><h2 class="h2">Calendar</h2><span class="eyebrow">pick a range</span></header>
+      <div class="g-demo" style="align-items:flex-start;gap:28px">
+        <div class="card" style="width:300px"><div id="g-cal"></div></div>
+        <p class="g-note" id="g-cal-out">Choose a check-in day, then a check-out day.</p>
+      </div>
+    </section>
+
+    <section class="g-sec" id="charts">
+      <header><h2 class="h2">Charts</h2><span class="eyebrow">planes of tone, one marker</span></header>
+      <div class="g-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="card"><div class="card-head"><h3 class="h4">Cash flow</h3><span class="badge pos">+8.2%</span></div><svg id="g-area" style="height:200px"></svg></div>
+        <div class="card"><div class="card-head"><h3 class="h4">Weekly volume</h3><span class="eyebrow">km</span></div><svg id="g-bars" style="height:200px"></svg></div>
+        <div class="card"><div class="card-head"><h3 class="h4">Response time</h3><span class="mono small">212 ms</span></div><svg id="g-spark" style="height:64px"></svg><svg id="g-planes" style="height:110px;margin-top:16px;border-radius:14px"></svg></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="prose">
+      <header><h2 class="h2">Prose</h2><span class="eyebrow">rendered model output</span></header>
+      <div class="prose">
+        <p>Glacial lakes turn milky blue because of <b>rock flour</b>, fine sediment ground by ice and held in suspension<button class="cite">1</button>. The colour is strongest in early summer.</p>
+        <ul><li>Particles scatter short wavelengths.</li><li>Depth and angle of light change the hue<button class="cite">2</button>.</li></ul>
+        <pre><code>const hue = scatter(light, { particle: 'rock flour' });</code></pre>
+        <blockquote>Settled water runs clear. Meltwater does not.</blockquote>
+      </div>
+    </section>
+
+    <section class="g-sec" id="phone">
+      <header><h2 class="h2">Phone tier</h2><span class="eyebrow">390 × 844, native navigation and gestures</span></header>
+      <p class="g-note">Two phones. The first is a tab app: scroll Explore to collapse its title, open a trail (then drag from the left edge to go back), start the hike to reach the payoff, swipe or hold an Inbox row, pull Inbox down to refresh. The second shows the light tab bar, a sheet with two detents, an action sheet, a select, and a snackbar with Undo. The third, Layouts, shows the layout primitives: a hero head with an overlap sheet (scroll it: the title sits in the hero and the compact bar fades in), rails you can drag with the mouse, tones, tiles and quick actions; open "Book a guide" for identity, a stat trio, a day strip and time grid (arrow keys move the choice) and a promo card.</p>
+      <div class="g-phone">
+        <div class="phone" data-phone id="gp-a">
+          <div class="phone-screen">
+            <div class="statusbar"><span></span><span><i class="ri-signal-wifi-3-fill"></i><i class="ri-battery-2-charge-fill"></i></span></div>
+
+            <section class="screen" data-screen="explore" data-tab data-active>
+              <div class="navbar large"><h2>Explore</h2><button class="icon-btn" type="button" aria-label="Map view" id="gp-map"><i class="ri-map-2-line"></i></button></div>
+              <div class="screen-body">
+                <div class="row gp-search-row"><div class="search"><i class="ri-search-line" aria-hidden="true"></i><input type="search" placeholder="Search trails" aria-label="Search trails"><button class="search-clear" type="button" aria-label="Clear search"><i class="ri-close-circle-fill"></i></button></div><button class="search-cancel" type="button">Cancel</button></div>
+                <div class="chips" role="group" aria-label="Trail type">
+                  <button class="chip" type="button" data-toggle aria-pressed="true">All trails</button><button class="chip" type="button" data-toggle aria-pressed="false">Loops</button><button class="chip" type="button" data-toggle aria-pressed="false"><i class="ri-landscape-line"></i>Summits</button><button class="chip" type="button" data-toggle aria-pressed="false">Waterfalls</button><button class="chip" type="button" data-toggle aria-pressed="false">Dog friendly</button><button class="chip" type="button" data-toggle aria-pressed="false">Under 5 km</button>
+                </div>
+                <div class="section-head"><h3>Near you</h3><button type="button" id="gp-seeall">See all</button></div>
+                <div class="group">
+                  <button class="row" type="button" data-go="trail"><span class="row-icon"><i class="ri-landscape-line"></i></span><span class="row-body"><span>Tabor Ridge loop</span><span class="row-sub">8.4 km, 2 h 40 min</span></span><span class="row-value">4.8</span></button>
+                  <button class="row" type="button" data-go="trail"><span class="row-icon"><i class="ri-drop-line"></i></span><span class="row-body"><span>Falls of the Little Sauk, by the old mill road and the north rim</span><span class="row-sub">5.1 km, 1 h 50 min</span></span><span class="row-value">4.6</span></button>
+                  <button class="row" type="button" data-go="trail"><span class="row-icon"><i class="ri-tree-line"></i></span><span class="row-body"><span>Hemlock hollow</span><span class="row-sub">3.2 km, 1 h</span></span><span class="row-value">4.9</span></button>
+                </div>
+                <div class="section-head"><h3>Settings</h3></div>
+                <div class="group">
+                  <div class="row"><span class="row-icon"><i class="ri-notification-3-line"></i></span><span class="row-body"><span>Trail alerts</span><span class="row-sub">Closures and weather</span></span><label class="switch"><input type="checkbox" checked aria-label="Trail alerts"><span class="track"></span></label></div>
+                  <button class="row" type="button" id="gp-units"><span class="row-icon"><i class="ri-ruler-line"></i></span><span class="row-body">Units</span><span class="row-value" id="gp-units-v">Kilometres</span></button>
+                  <button class="row danger" type="button" id="gp-clear"><span class="row-icon"><i class="ri-delete-bin-line"></i></span><span class="row-body">Clear search history</span></button>
+                </div>
+                <p class="group-note">Alerts arrive for trails you have saved.</p>
+              </div>
+              <button class="fab" type="button" aria-label="Record a hike" id="gp-fab"><i class="ri-add-line"></i></button>
+            </section>
+
+            <section class="screen" data-screen="inbox" data-tab>
+              <div class="navbar large"><h2>Inbox</h2></div>
+              <div class="screen-body" data-refresh id="gp-inbox">
+                <p class="muted gp-hint">Pull down to refresh. Swipe a row left to delete it or right to mark it read, or hold it for both.</p>
+                <div id="gp-msgs"></div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="you" data-tab>
+              <div class="navbar large"><h2>You</h2></div>
+              <div class="screen-body">
+                <span class="group-label">Account</span>
+                <div class="group">
+                  <button class="row" type="button"><span class="row-icon"><i class="ri-user-3-line"></i></span><span class="row-body"><span>Noor Haddad</span><span class="row-sub">Member since 2023</span></span></button>
+                  <button class="row" type="button"><span class="row-icon"><i class="ri-heart-3-line"></i></span><span class="row-body">Saved trails</span><span class="row-value">12</span></button>
+                  <button class="row" type="button"><span class="row-icon"><i class="ri-download-2-line"></i></span><span class="row-body">Offline maps</span><span class="row-value">3</span></button>
+                </div>
+                <p class="group-note">Offline maps use 1.2 GB on this phone.</p>
+                <div class="section-head"><h3>Recent activity</h3><button type="button" id="gp-load">Reload</button></div>
+                <div id="gp-recent" data-state="ready">
+                  <div data-when="loading"><div class="skeleton-row" aria-hidden="true"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div><div class="skeleton-row" aria-hidden="true"><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></div></div>
+                  <div data-when="ready"><div class="list-row"><span class="avatar t2">TR</span><span class="row-body"><span>Tabor Ridge loop</span><span class="row-sub">Saturday, 8.4 km</span></span></div><div class="list-row"><span class="avatar">HH</span><span class="row-body"><span>Hemlock hollow</span><span class="row-sub">Last week, 3.2 km</span></span></div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="trail" data-statusbar="light">
+              <div class="float-bar"><button class="float-btn" type="button" data-back aria-label="Back"><i class="ri-arrow-left-s-line"></i></button><button class="float-btn" type="button" aria-label="Save trail" aria-pressed="false" id="gp-save"><i class="ri-heart-3-line"></i></button></div>
+              <div class="screen-body">
+                <div class="media-hero"><svg id="gp-hero" aria-hidden="true"></svg></div>
+                <h1 class="h1 gp-title">Tabor Ridge loop</h1>
+                <p class="muted gp-lede">A ridge walk above the reservoir, with one steep climb to the fire tower and a long, easy way down.</p>
+                <div class="section-head"><h3>Conditions</h3><button type="button" id="gp-report">Report</button></div>
+                <div class="group">
+                  <div class="row"><span class="row-body">Surface</span><span class="row-value">Dry</span></div>
+                  <div class="row"><span class="row-body">Last report</span><span class="row-value">2 h ago</span></div>
+                  <div class="row"><span class="row-body">Dogs</span><span class="row-value">On a lead</span></div>
+                </div>
+                <div class="section-head"><h3>Route</h3></div>
+                <p class="gp-copy">Start at the north lot. The first 2 km climb steadily through hemlock, then the ridge opens up for the long middle section. Water at the tower.</p>
+              </div>
+              <div class="actionbar"><div class="actionbar-info"><b>8.4 km</b><span>Loop, 2 h 40 min</span></div><button class="btn luminary" type="button" data-go="done">Start hike</button></div>
+            </section>
+
+            <section class="screen payoff" data-screen="done">
+              <div class="screen-body">
+                <div class="payoff-art"></div>
+                <h2 class="payoff-title">Summit logged</h2>
+                <p class="payoff-sub">Tabor Ridge, your third loop this month.</p>
+                <div class="payoff-stats">
+                  <div><b data-count="8.4" data-decimals="1">8.4</b><span>km</span></div>
+                  <div><b data-count="612">612</b><span>m climbed</span></div>
+                  <div><b data-count="9">9</b><span>week streak</span></div>
+                </div>
+              </div>
+              <div class="actionbar"><button class="btn primary" type="button" data-back="root">Done</button></div>
+            </section>
+
+            <nav class="tabbar" aria-label="Tabs"><button data-tab-go="explore"><i class="ri-compass-3-line"></i>Explore</button><button data-tab-go="inbox" aria-label="Inbox, 3 unread" id="gp-inbox-tab"><i class="ri-inbox-line"></i>Inbox<span class="tab-badge" aria-hidden="true">3</span></button><button data-tab-go="you" aria-label="You, new activity"><i class="ri-user-3-line"></i>You<span class="tab-dot" aria-hidden="true"></span></button></nav>
+          </div>
+        </div>
+
+        <div class="phone" data-phone data-tabbar="light" id="gp-b">
+          <div class="phone-screen">
+            <div class="statusbar"><span></span><span><i class="ri-signal-wifi-3-fill"></i><i class="ri-battery-2-charge-fill"></i></span></div>
+
+            <section class="screen" data-screen="trip" data-tab data-active>
+              <div class="navbar large"><h2>Weekend trip</h2><button class="icon-btn" type="button" aria-label="Share trip"><i class="ri-share-line"></i></button></div>
+              <div class="screen-body">
+                <div class="gp-pages" id="gp-pages" data-hscroll aria-label="Photos of the route"><svg id="gp-p1" aria-hidden="true"></svg><svg id="gp-p2" aria-hidden="true"></svg><svg id="gp-p3" aria-hidden="true"></svg></div>
+                <div class="pager gp-dots" aria-hidden="true" id="gp-dots"><i></i><i></i><i></i></div>
+                <span class="group-label">Plan</span>
+                <div class="group">
+                  <button class="row" type="button" data-opens="#gp-sheet"><span class="row-icon"><i class="ri-list-check-2"></i></span><span class="row-body"><span>Pack list</span><span class="row-sub">A sheet with two detents</span></span><span class="row-value" id="gp-pack-n">3 of 8</span></button>
+                  <button class="row" type="button" id="gp-camp"><span class="row-icon"><i class="ri-tent-line"></i></span><span class="row-body">Campsite</span><span class="row-value" id="gp-camp-v">Lakeshore</span></button>
+                  <button class="row" type="button" data-go="booked"><span class="row-icon"><i class="ri-calendar-check-line"></i></span><span class="row-body"><span>Book the campsite</span><span class="row-sub">A payoff with full-bleed art</span></span></button>
+                  <button class="row plain" type="button" id="gp-remove"><span class="row-icon"><i class="ri-map-pin-line"></i></span><span class="row-body"><span>Remove the lunch stop</span><span class="row-sub">Shows a snackbar with Undo</span></span></button>
+                </div>
+                <span class="group-label">Details</span>
+                <div class="group">
+                  <div class="row"><span class="row-body">Party size</span><div class="stepper" data-stepper data-min="1" data-max="8" data-value="3"><button type="button" data-step="-1" aria-label="Fewer people"><i class="ri-subtract-line"></i></button><output>3</output><button type="button" data-step="1" aria-label="More people"><i class="ri-add-line"></i></button></div></div>
+                  <div class="row"><span class="row-body">Pace</span><div class="seg" data-seg><button data-value="easy" aria-selected="true">Easy</button><button data-value="steady">Steady</button></div></div>
+                  <div class="row"><span class="row-body">Bring the dog</span><label class="switch"><input type="checkbox" aria-label="Bring the dog"><span class="track"></span></label></div>
+                </div>
+                <div class="field gp-field"><span class="label">Start time</span>
+                  <div class="select" data-select><button class="select-trigger"><span>Choose a time</span><i class="ri-arrow-down-s-line"></i></button><div class="menu"><button class="menu-item" data-value="6:00">6:00, before sunrise</button><button class="menu-item" data-value="7:30" aria-selected="true">7:30</button><button class="menu-item" data-value="9:00">9:00</button></div></div>
+                </div>
+                <span class="group-label">Leave no trace</span>
+                <div class="gp-checks"><label class="check"><input type="checkbox" checked><span class="box"></span>Pack out all rubbish</label><label class="check"><input type="checkbox"><span class="box"></span>Camp 60 m from water</label></div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="gear" data-tab>
+              <div class="navbar large"><h2>Gear</h2></div>
+              <div class="screen-body">
+                <div class="section-head"><h3>Packed so far</h3><small>4.2 kg total</small></div>
+                <span class="group-label">Shelter</span>
+                <div class="group">
+                  <button class="row" type="button" data-go="tent"><span class="row-icon"><i class="ri-tent-line"></i></span><span class="row-body">Two-person tent</span><span class="row-value">1.9 kg</span></button>
+                  <button class="row" type="button" data-go="tent"><span class="row-icon"><i class="ri-moon-clear-line"></i></span><span class="row-body">Sleeping bag, rated to minus five</span><span class="row-value">1.1 kg</span></button>
+                  <button class="row" type="button" data-go="tent"><span class="row-icon"><i class="ri-layout-row-line"></i></span><span class="row-body">Sleeping pad</span><span class="row-value">0.5 kg</span></button>
+                </div>
+                <span class="group-label">Kitchen</span>
+                <div class="group">
+                  <button class="row" type="button" data-go="tent"><span class="row-icon"><i class="ri-fire-line"></i></span><span class="row-body">Stove and gas</span><span class="row-value">0.4 kg</span></button>
+                  <button class="row" type="button" data-go="tent"><span class="row-icon"><i class="ri-cup-line"></i></span><span class="row-body">Pot and two mugs</span><span class="row-value">0.3 kg</span></button>
+                </div>
+                <p class="group-note">Open a row, then go back with the back button or a drag from the left edge.</p>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="tent">
+              <div class="navbar"><button class="icon-btn" type="button" data-back aria-label="Back"><i class="ri-arrow-left-s-line"></i></button><h2>Two-person tent</h2><button class="icon-btn" type="button" aria-label="More" id="gp-tent-more"><i class="ri-more-2-fill"></i></button></div>
+              <div class="screen-body">
+                <p class="gp-copy">A pushed screen with a compact bar: the back button carries the previous screen's title.</p>
+                <div class="group"><div class="row"><span class="row-body">Weight</span><span class="row-value">1.9 kg</span></div><div class="row"><span class="row-body">Packed size</span><span class="row-value">45 × 15 cm</span></div></div>
+              </div>
+              <div class="actionbar split"><button class="btn outline" type="button" data-back>Not now</button><button class="btn primary" type="button" id="gp-tent-add">Add to pack</button></div>
+            </section>
+
+            <section class="screen payoff" data-screen="booked" data-statusbar="light">
+              <div class="screen-body">
+                <div class="payoff-art bleed"><svg id="gp-booked-art" aria-hidden="true"></svg></div>
+                <h2 class="payoff-title">Lakeshore is yours</h2>
+                <p class="payoff-sub">Site 14, Friday and Saturday night. The ranger has your party of three.</p>
+                <div class="payoff-stats">
+                  <div><b data-count="2">2</b><span>nights</span></div>
+                  <div><b data-count="14">14</b><span>site</span></div>
+                  <div><b data-count="38" data-prefix="$">$38</b><span>paid</span></div>
+                </div>
+              </div>
+              <div class="actionbar"><button class="btn primary" type="button" data-back>Back to the trip</button></div>
+            </section>
+
+            <nav class="tabbar" aria-label="Tabs"><button data-tab-go="trip"><i class="ri-map-pin-2-line"></i>Trip</button><button data-tab-go="gear"><i class="ri-briefcase-4-line"></i>Gear<span class="tab-badge warn" aria-hidden="true">2</span></button></nav>
+
+            <div class="sheet" id="gp-sheet" data-detents="55 88" aria-labelledby="gp-sheet-t">
+              <div class="sheet-head"><button type="button" data-close>Cancel</button><h3 id="gp-sheet-t">Pack list</h3><button type="button" data-close>Done</button></div>
+              <p class="muted gp-sheet-note">Drag the grabber or this header between the two detents, or down to dismiss.</p>
+              <div class="group" id="gp-pack"></div>
+              <label class="field gp-field"><span class="label">Notes</span><textarea class="textarea" placeholder="Anything to remember"></textarea></label>
+              <div class="actionbar"><button class="btn primary" type="button" data-close id="gp-pack-save">Save list</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone" data-phone id="gp-c" aria-label="Layouts">
+          <div class="phone-screen">
+            <div class="statusbar"><span></span><span><i class="ri-signal-wifi-3-fill" aria-hidden="true"></i><i class="ri-battery-2-charge-fill" aria-hidden="true"></i></span></div>
+
+            <section class="screen" data-screen="today" data-tab data-active>
+              <div class="navbar large"><h2>Ready for Saturday</h2></div>
+              <div class="screen-body">
+                <div class="hero-head feature">
+                  <div class="hero-top">
+                    <div class="hero-who"><span class="avatar t2" aria-hidden="true">NH</span><span><span class="hero-greet">Good morning</span><span class="hero-name">Noor Haddad</span></span></div>
+                    <div><button class="icon-btn" type="button" aria-label="Search"><i class="ri-search-line" aria-hidden="true"></i></button><button class="icon-btn" type="button" aria-label="Notifications"><i class="ri-notification-3-line" aria-hidden="true"></i></button></div>
+                  </div>
+                  <div class="hero-split">
+                    <div><i class="ri-footprint-line" aria-hidden="true"></i><span>This week</span><b>23.6 km</b></div>
+                    <div><i class="ri-line-chart-line" aria-hidden="true"></i><span>Climbed</span><b>1,240 m</b></div>
+                  </div>
+                  <div class="quick">
+                    <button type="button"><span class="quick-well"><i class="ri-route-line" aria-hidden="true"></i></span><span>Plan</span></button>
+                    <button type="button"><span class="quick-well"><i class="ri-record-circle-line" aria-hidden="true"></i></span><span>Record</span></button>
+                    <button type="button"><span class="quick-well"><i class="ri-map-2-line" aria-hidden="true"></i></span><span>Maps</span></button>
+                    <button type="button"><span class="quick-well"><i class="ri-group-line" aria-hidden="true"></i></span><span>Friends</span></button>
+                  </div>
+                </div>
+                <div class="overlap">
+                  <div class="section-head"><h3>This month</h3><button type="button" id="gp-c-goals">Goals</button></div>
+                  <div class="rail" aria-label="Monthly goals">
+                    <button class="rail-card" type="button"><span class="gp-ring" data-v=".72"><span class="ring-label">72%</span></span><span class="rail-card-value">58 of 80 km</span><span class="rail-card-label">Distance</span></button>
+                    <button class="rail-card" type="button"><span class="gp-ring" data-v=".45"><span class="ring-label">45%</span></span><span class="rail-card-value">9 of 20 h</span><span class="rail-card-label">Time out</span></button>
+                    <button class="rail-card" type="button"><span class="gp-ring" data-v=".9"><span class="ring-label">90%</span></span><span class="rail-card-value">9 of 10</span><span class="rail-card-label">Summits</span></button>
+                    <button class="rail-card" type="button"><span class="gp-ring" data-v=".3"><span class="ring-label">30%</span></span><span class="rail-card-value">3 of 10</span><span class="rail-card-label">New trails</span></button>
+                  </div>
+                  <div class="section-head"><h3>Trail types</h3></div>
+                  <div class="tiles">
+                    <button class="tile" type="button" data-tone="1"><span class="tile-icon"><i class="ri-landscape-line" aria-hidden="true"></i></span><span class="tile-value">12 loops</span><span class="tile-label">Ridges</span><span class="tile-bar"><span style="--value:.62"></span></span></button>
+                    <button class="tile" type="button" data-tone="2"><span class="tile-icon"><i class="ri-drop-line" aria-hidden="true"></i></span><span class="tile-value">7 loops</span><span class="tile-label">Waterfalls</span><span class="tile-bar"><span style="--value:.38"></span></span></button>
+                    <button class="tile" type="button" data-tone="3"><span class="tile-icon"><i class="ri-tree-line" aria-hidden="true"></i></span><span class="tile-value">9 loops</span><span class="tile-label">Forest</span><span class="tile-bar"><span style="--value:.5"></span></span></button>
+                    <button class="tile" type="button" data-tone="deep"><span class="tile-icon"><i class="ri-moon-clear-line" aria-hidden="true"></i></span><span class="tile-value">2 trips</span><span class="tile-label">Overnight</span><span class="tile-bar"><span style="--value:.2"></span></span></button>
+                  </div>
+                  <div class="section-head"><h3>Guides near you</h3></div>
+                  <div class="rail lg" aria-label="Guides near you">
+                    <a class="rail-card media" href="#gp-c-guide" data-go="guide"><svg class="gp-c-media" data-seed="12" aria-hidden="true"></svg><span class="rail-card-title">Tabor Ridge at dawn</span><span class="rail-card-sub">With Lena Ortiz, 4 h</span></a>
+                    <a class="rail-card media" href="#gp-c-guide" data-go="guide"><svg class="gp-c-media" data-seed="17" aria-hidden="true"></svg><span class="rail-card-title">Falls of the Little Sauk</span><span class="rail-card-sub">With Lena Ortiz, 3 h</span></a>
+                    <a class="rail-card media" href="#gp-c-guide" data-go="guide"><svg class="gp-c-media" data-seed="23" aria-hidden="true"></svg><span class="rail-card-title">Hemlock hollow by night</span><span class="rail-card-sub">With Sam Reyes, 2 h</span></a>
+                  </div>
+                  <div class="section-head"><h3>Before you go</h3></div>
+                  <div class="group">
+                    <button class="row" type="button" data-go="guide"><span class="row-icon lg" data-tone="soft"><i class="ri-user-star-line" aria-hidden="true"></i></span><span class="row-body"><span>Book a guide</span><span class="row-sub">4 guides near you</span></span></button>
+                    <button class="row" type="button" data-go="live"><span class="row-icon lg" data-tone="deep"><i class="ri-play-circle-line" aria-hidden="true"></i></span><span class="row-body"><span>Start a hike</span><span class="row-sub">Tabor Ridge</span></span></button>
+                    <button class="row" type="button"><span class="row-icon lg" data-tone="caution"><i class="ri-sun-line" aria-hidden="true"></i></span><span class="row-body"><span>Heat advisory</span><span class="row-sub">Saturday after 1 pm</span></span></button>
+                    <button class="row" type="button"><span class="row-icon lg" data-tone="danger"><i class="ri-error-warning-line" aria-hidden="true"></i></span><span class="row-body"><span>North rim closed</span><span class="row-sub">Rockfall, until Monday</span></span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="saved" data-tab>
+              <div class="screen-body">
+                <div class="hero-head">
+                  <div class="hero-top"><div class="hero-who"><span class="hero-name">Saved</span></div><div><button class="icon-btn" type="button" aria-label="Sort saved trails"><i class="ri-sort-desc" aria-hidden="true"></i></button></div></div>
+                  <div class="hero-figure">
+                    <span class="hero-figure-label">Walked this year</span>
+                    <span class="hero-figure-value"><span id="gp-c-year">412.6</span><span class="hero-figure-unit">km</span></span>
+                    <span class="chip sm" data-tone="soft">18% more than last year</span>
+                  </div>
+                  <div class="hero-split">
+                    <div><span class="hero-split-label">Saved trails</span><b class="hero-split-value">12</b></div>
+                    <div><span class="hero-split-label">Closed now</span><span class="chip sm" data-tone="danger">1 closed</span></div>
+                  </div>
+                  <div class="quick">
+                    <button type="button"><span class="quick-well" data-tone="1"><i class="ri-landscape-line" aria-hidden="true"></i></span><span>Ridges</span></button>
+                    <button type="button"><span class="quick-well" data-tone="2"><i class="ri-drop-line" aria-hidden="true"></i></span><span>Water</span></button>
+                    <button type="button"><span class="quick-well" data-tone="3"><i class="ri-tree-line" aria-hidden="true"></i></span><span>Forest</span></button>
+                    <button type="button"><span class="quick-well" data-tone="soft"><i class="ri-moon-clear-line" aria-hidden="true"></i></span><span>Night</span></button>
+                  </div>
+                </div>
+                <div class="overlap">
+                  <div class="seg block" data-seg><button data-value="week">Week</button><button data-value="month" aria-selected="true">Month</button><button data-value="year">Year</button></div>
+                  <div class="section-head"><h3>By the numbers</h3></div>
+                  <div class="tiles c4">
+                    <div class="tile" data-tone="1"><span class="tile-value">9</span><span class="tile-label">Hikes</span></div>
+                    <div class="tile" data-tone="2"><span class="tile-value">4</span><span class="tile-label">Falls</span></div>
+                    <div class="tile" data-tone="3"><span class="tile-value">3</span><span class="tile-label">Peaks</span></div>
+                    <div class="tile" data-tone="deep"><span class="tile-value">2</span><span class="tile-label">Nights</span></div>
+                  </div>
+                  <div class="section-head"><h3>Before Saturday</h3><small>2 of 3 done</small></div>
+                  <div class="group">
+                    <div class="row"><label class="check task"><input type="checkbox" checked aria-label="Charge the head torch"><span class="box"></span></label><span class="row-body">Charge the head torch</span></div>
+                    <div class="row"><label class="check task"><input type="checkbox" checked aria-label="Download the offline map"><span class="box"></span></label><span class="row-body">Download the offline map</span></div>
+                    <div class="row"><label class="check task"><input type="checkbox" aria-label="Tell someone the route"><span class="box"></span></label><span class="row-body">Tell someone the route</span></div>
+                  </div>
+                  <div class="section-head"><h3>Trails</h3></div>
+                  <div class="tiles">
+                    <div class="tile photo"><svg class="gp-c-media" data-seed="31" aria-hidden="true"></svg><a class="tile-title tile-link" href="#gp-c" data-go="live">Tabor Ridge</a><span class="tile-sub">8.4 km loop</span><button class="float-btn" type="button" aria-label="Remove Tabor Ridge from saved" aria-pressed="true"><i class="ri-heart-3-fill" aria-hidden="true"></i></button></div>
+                    <div class="tile photo"><svg class="gp-c-media" data-seed="37" aria-hidden="true"></svg><a class="tile-title tile-link" href="#gp-c" data-go="live">Little Sauk</a><span class="tile-sub">5.1 km out and back</span><button class="float-btn" type="button" aria-label="Remove Little Sauk from saved" aria-pressed="true"><i class="ri-heart-3-fill" aria-hidden="true"></i></button></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen feature" data-screen="live" data-statusbar="light">
+              <div class="navbar"><button class="icon-btn" type="button" data-back aria-label="Back"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button><h2>Tabor Ridge</h2><button class="icon-btn" type="button" aria-label="Lock the screen"><i class="ri-lock-line" aria-hidden="true"></i></button></div>
+              <div class="screen-body">
+                <div class="hero-figure xl gp-c-gap">
+                  <span class="hero-figure-label">Moving time</span>
+                  <span class="hero-figure-value">1:24</span>
+                  <span class="hero-figure-sub">Steady pace, 3.9 km to the tower</span>
+                </div>
+                <div class="tiles gp-c-gap">
+                  <div class="tile"><span class="tile-value">5.2 km</span><span class="tile-label">Distance</span></div>
+                  <div class="tile"><span class="tile-value">412 m</span><span class="tile-label">Climbed</span></div>
+                </div>
+                <div class="section-head"><h3>Splits</h3></div>
+                <div class="rail" aria-label="Splits">
+                  <div class="rail-card"><span class="rail-card-value">16:10</span><span class="rail-card-label">Kilometre 1</span></div>
+                  <div class="rail-card"><span class="rail-card-value">17:42</span><span class="rail-card-label">Kilometre 2</span></div>
+                  <div class="rail-card"><span class="rail-card-value">15:55</span><span class="rail-card-label">Kilometre 3</span></div>
+                </div>
+              </div>
+              <div class="actionbar"><button class="btn primary" type="button" data-back>Finish hike</button></div>
+            </section>
+
+            <section class="screen" data-screen="guide">
+              <div class="navbar"><button class="icon-btn" type="button" data-back aria-label="Back"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button><h2>Guide</h2><button class="icon-btn" type="button" aria-label="Save guide"><i class="ri-heart-3-line" aria-hidden="true"></i></button></div>
+              <div class="screen-body">
+                <div class="identity">
+                  <span class="avatar xl t2" aria-hidden="true">LO</span>
+                  <h3 class="identity-name">Lena Ortiz</h3>
+                  <span class="identity-sub">Mountain guide, 9 years</span>
+                  <div class="chips"><span class="chip sm">First aid</span><span class="chip sm">Navigation</span></div>
+                </div>
+                <div class="tiles c3 stats gp-c-gap">
+                  <div class="tile"><span class="tile-value">4.9</span><span class="tile-label">Rating</span></div>
+                  <div class="tile"><span class="tile-value">312</span><span class="tile-label">Hikes led</span></div>
+                  <div class="tile"><span class="tile-value">$45</span><span class="tile-label">Per person</span></div>
+                </div>
+                <div class="month-head gp-c-gap"><h3 id="gp-c-month">June 2026</h3><button class="icon-btn" type="button" aria-label="Previous week"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button><button class="icon-btn" type="button" aria-label="Next week"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button></div>
+                <div class="day-strip" role="radiogroup" aria-labelledby="gp-c-month" id="gp-c-days"></div>
+                <div class="section-head"><h3>Start time</h3><small id="gp-c-pick">Tue 9 June</small></div>
+                <div class="chips grid" role="radiogroup" aria-label="Start time" id="gp-c-slots">
+                  <button class="chip" type="button" role="radio" aria-checked="false" value="6:30">6:30</button>
+                  <button class="chip" type="button" role="radio" aria-checked="false" value="7:00">7:00</button>
+                  <button class="chip" type="button" role="radio" aria-checked="true" value="9:00">9:00</button>
+                  <button class="chip" type="button" role="radio" aria-checked="false" value="11:30">11:30</button>
+                  <button class="chip" type="button" role="radio" aria-checked="false" value="14:00">14:00</button>
+                  <button class="chip" type="button" role="radio" aria-checked="false" value="16:30">16:30</button>
+                </div>
+                <div class="section-head"><h3>Group</h3></div>
+                <div class="chips grid c2" role="radiogroup" aria-label="Group">
+                  <button class="chip" type="button" role="radio" aria-checked="true" value="private">Private, just us</button>
+                  <button class="chip" type="button" role="radio" aria-checked="false" value="shared">Join a group</button>
+                </div>
+                <div class="feature promo lg gp-c-gap">
+                  <div class="promo-body"><span class="promo-eyebrow">New this season</span><h3 class="promo-title">Sunrise on the ridge</h3><span class="promo-sub">Leave at 4:30, coffee at the tower.</span><button class="btn" type="button" id="gp-c-promo">See dates</button></div>
+                  <div class="promo-art"><svg id="gp-c-promo-art" aria-hidden="true"></svg></div>
+                </div>
+              </div>
+              <div class="actionbar"><div class="actionbar-info"><b id="gp-c-sum">Tue, 9:00</b><span>4 h, two people</span></div><button class="btn primary" type="button" id="gp-c-book">Book</button></div>
+            </section>
+
+            <nav class="tabbar" aria-label="Tabs"><button data-tab-go="today"><i class="ri-sun-line"></i>Today</button><button data-tab-go="saved"><i class="ri-heart-3-line"></i>Saved</button></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="dialog" id="g-dialog" aria-labelledby="g-dialog-t">
+  <div class="dialog-head"><div><h3 class="h3" id="g-dialog-t">Invite a teammate</h3><p class="muted small">They get access to this workspace.</p></div><button class="icon-btn sm" data-close aria-label="Close"><i class="ri-close-line"></i></button></div>
+  <label class="field"><span class="label">Email</span><input class="input" placeholder="name@company.com" autofocus></label>
+  <div class="dialog-foot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-close>Send invite</button></div>
+</div>
+<aside class="sheet" id="g-sheet" aria-label="Details">
+  <div class="dialog-head"><h3 class="h3">VAN-204</h3><button class="icon-btn sm" data-close aria-label="Close"><i class="ri-close-line"></i></button></div>
+  <p class="muted">A side sheet springs in from the edge and leaves a little faster than it arrived.</p>
+</aside>
+<div class="menu" id="g-menu">
+  <div class="menu-label">Card</div>
+  <button class="menu-item"><i class="ri-pencil-line"></i>Rename<span class="kbd">R</span></button>
+  <button class="menu-item"><i class="ri-file-copy-line"></i>Duplicate<span class="kbd">D</span></button>
+  <button class="menu-item"><i class="ri-archive-line"></i>Archive</button>
+  <div class="menu-sep"></div>
+  <button class="menu-item danger"><i class="ri-delete-bin-line"></i>Delete</button>
+</div>
+<div class="popover" id="g-pop"><h4 class="h4">Share</h4><p class="muted small" style="margin:4px 0 12px">Anyone with the link can view.</p><div class="row"><input class="input sm" value="vd.sh/x7Kp" readonly><button class="btn primary sm">Copy</button></div></div>
+<div class="popover" id="g-hover"><div class="row"><span class="avatar t3">AO</span><div><b>Ada Okafor</b><br><span class="muted small">Design lead, 14 open tasks</span></div></div></div>
+
+<script src="../vendor/motion.js"></script>
+<script src="kit.js"></script>
+<script src="charts.js"></script>
+<script>
+  const { $, $$, toast, busy, load, ticker, calendar } = V;
+  $('#g-busy').addEventListener('click', e => busy(e.currentTarget, 1100).then(() => toast({ title: 'Changes saved', icon: 'ri-check-line' })));
+  $('#g-toast').addEventListener('click', () => toast({ title: 'Invite sent', desc: 'ada@example.com will get an email.', icon: 'ri-mail-send-line' }));
+  $('#g-toast-undo').addEventListener('click', () => toast({ title: 'Card archived', action: { label: 'Undo', onClick: () => toast('Restored') } }));
+  $('#g-load').addEventListener('click', () => load($('#g-loadbox'), 1300));
+  $('#g-slider').addEventListener('input', e => { $('#g-slider-out').textContent = '$' + e.target.value; });
+  $('#g-email').addEventListener('input', e => e.target.setAttribute('aria-invalid', String(!/^\S+@\S+\.\S+$/.test(e.target.value))));
+  let km = 42.5; $('#g-tick-btn').addEventListener('click', () => { km += 6.2; ticker($('#g-tick'), km); });
+  /* ── Phone tier demo ── */
+  const pa = $('#gp-a .phone-screen'), pb = $('#gp-b .phone-screen');
+  const snack = (screen, o) => toast({ within: screen, ...o });
+  // Inbox: swipe rows, long press, pull to refresh.
+  const msgs = [
+    ['m1', 'MK', 't3', 'Maya K.', 'Trailhead parking is full by 8', '9:12'],
+    ['m2', 'JO', 't4', 'Jonah O.', 'Fire tower is open again this weekend', '8:40'],
+    ['m3', 'RS', '', 'Ranger station', 'Bridge on the north loop is closed', 'Mon'],
+    ['m4', 'AL', 't4', 'Ada L.', 'Photos from Saturday are up', 'Sun']
+  ];
+  const msgRow = ([id, ini, tone, who, text, when]) => `<button class="list-row" type="button" data-id="${id}" data-swipe="delete" data-swipe-label="Delete" data-swipe-icon="ri-delete-bin-line" data-swipe-tone="danger" data-swipe-start="read" data-swipe-start-label="Read" data-swipe-start-icon="ri-mail-open-line" data-swipe-start-tone="primary"><span class="avatar ${tone}">${ini}</span><span class="row-body"><span>${who}</span><span class="row-sub">${text}</span></span><span class="row-value">${when}</span></button>`;
+  const list = $('#gp-msgs');
+  list.innerHTML = msgs.map(msgRow).join('');
+  list.addEventListener('v:swipe', e => {
+    const { action, row } = e.detail, next = row.nextElementSibling;
+    if (action === 'read') { e.preventDefault(); row.querySelector('.row-sub').classList.add('muted'); snack(pa, { title: 'Marked as read', icon: 'ri-mail-open-line' }); return; }
+    snack(pa, { title: 'Message deleted', icon: 'ri-delete-bin-line', action: { label: 'Undo', onClick: () => V.flip(list, () => list.insertBefore(row, next && next.isConnected ? next : null)) } });
+  });
+  list.addEventListener('click', e => { if (e.target.closest('.list-row')) snack(pa, { title: 'Messages open in the full app', icon: 'ri-chat-3-line' }); });
+  let fresh = 0;
+  $('#gp-inbox').addEventListener('v:refresh', e => {
+    setTimeout(() => {
+      fresh++;
+      V.flip(list, () => list.insertAdjacentHTML('afterbegin', msgRow([`n${fresh}`, 'TR', 't3', 'Trail report', `New conditions for Tabor Ridge (${fresh})`, 'now'])));
+      e.detail.done();
+    }, 1200);
+  });
+  // Explore: units and clear history through the action sheet, FAB, save.
+  $('#gp-units').addEventListener('click', async e => {
+    const cur = $('#gp-units-v').textContent;
+    const v = await V.actions(e.currentTarget, { title: 'Units', items: ['Kilometres', 'Miles'].map(x => ({ label: x, value: x, selected: x === cur })) });
+    if (v) $('#gp-units-v').textContent = v;
+  });
+  $('#gp-clear').addEventListener('click', async e => {
+    const v = await V.actions(e.currentTarget, { title: 'Clear your search history on this phone?', items: [{ label: 'Clear history', icon: 'ri-delete-bin-line', tone: 'danger', value: 'clear' }] });
+    if (v) snack(pa, { title: 'Search history cleared', action: { label: 'Undo', onClick: () => snack(pa, { title: 'History restored' }) } });
+  });
+  $('#gp-fab').addEventListener('click', () => snack(pa, { title: 'Recording starts in the full app', icon: 'ri-record-circle-line' }));
+  $('#gp-map').addEventListener('click', () => snack(pa, { title: 'The map is not part of the gallery', icon: 'ri-map-2-line' }));
+  $('#gp-seeall').addEventListener('click', () => snack(pa, { title: '42 trails within an hour' }));
+  $('#gp-report').addEventListener('click', () => snack(pa, { title: 'Thanks. Reports help the next hiker.', icon: 'ri-check-line' }));
+  $('#gp-save').addEventListener('click', e => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.firstElementChild.className = on ? 'ri-heart-3-fill' : 'ri-heart-3-line'; snack(pa, { title: on ? 'Trail saved' : 'Removed from saved' }); });
+  $('#gp-load').addEventListener('click', () => load($('#gp-recent'), 900));
+  $('#gp-a').addEventListener('v:screen', e => { if (e.detail.screen === 'done') V.payoff($('#gp-a [data-screen="done"]')); });
+  $('#gp-b').addEventListener('v:screen', e => { if (e.detail.screen === 'booked') V.payoff($('#gp-b [data-screen="booked"]')); });
+  // Trip: pager, sheet with detents, action sheet, snackbar with Undo.
+  V.pager($('#gp-dots'), $('#gp-pages'));
+  const pack = ['Water, 2 litres', 'Rain shell', 'Head torch', 'First aid kit', 'Map and compass', 'Stove and fuel', 'Warm layer', 'Snacks for two days'];
+  const packed = new Set([0, 1, 3]);
+  const paintPack = () => {
+    $('#gp-pack').innerHTML = pack.map((x, i) => `<button class="row plain" type="button" data-i="${i}" aria-pressed="${packed.has(i)}"><span class="row-body">${x}</span>${packed.has(i) ? '<span class="check-mark" aria-hidden="true"></span>' : ''}</button>`).join('');
+    $('#gp-pack-n').textContent = `${packed.size} of ${pack.length}`;
+  };
+  paintPack();
+  $('#gp-pack').addEventListener('click', e => { const r = e.target.closest('[data-i]'); if (!r) return; const i = +r.dataset.i; packed.has(i) ? packed.delete(i) : packed.add(i); paintPack(); });
+  $('#gp-pack-save').addEventListener('click', () => setTimeout(() => snack(pb, { title: 'Pack list saved', icon: 'ri-check-line' })));
+  $('#gp-camp').addEventListener('click', async e => {
+    const cur = $('#gp-camp-v').textContent;
+    const v = await V.actions(e.currentTarget, { title: 'Choose a campsite', items: [
+      { label: 'Lakeshore', icon: 'ri-sailboat-line', value: 'Lakeshore', selected: cur === 'Lakeshore' },
+      { label: 'Pine flats', icon: 'ri-tree-line', value: 'Pine flats', selected: cur === 'Pine flats' },
+      { label: 'Fire tower', icon: 'ri-building-line', value: 'Fire tower', selected: cur === 'Fire tower' },
+      { label: 'No campsite', icon: 'ri-close-circle-line', tone: 'danger', value: 'None' }] });
+    if (v) $('#gp-camp-v').textContent = v;
+  });
+  $('#gp-remove').addEventListener('click', e => {
+    const row = e.currentTarget, g = row.parentNode, at = row.nextElementSibling;
+    V.flip(g, () => row.remove(), { selector: ':scope > *' });
+    snack(pb, { title: 'Lunch stop removed', icon: 'ri-map-pin-line', action: { label: 'Undo', onClick: () => V.flip(g, () => g.insertBefore(row, at), { selector: ':scope > *' }) } });
+  });
+  $('#gp-tent-add').addEventListener('click', e => { V.busy(e.currentTarget, 600, { tick: true }).then(() => snack(pb, { title: 'Tent added to the pack', icon: 'ri-check-line' })); });
+  $('#gp-tent-more').addEventListener('click', e => V.actions(e.currentTarget, { items: [{ label: 'Share', icon: 'ri-share-line', value: 'share' }, { label: 'Remove from gear', icon: 'ri-delete-bin-line', tone: 'danger', value: 'rm' }] }));
+
+  // Layouts: progress rings, media placeholders, days, slots, booking.
+  $$('#gp-c .gp-ring').forEach(el => V.ring(el, { size: 56, stroke: 6, value: +el.dataset.v }));
+  const pc = $('#gp-c .phone-screen');
+  const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  $('#gp-c-days').innerHTML = Array.from({ length: 10 }, (_, i) => {
+    const d = new Date(2026, 5, 7 + i), n = d.getDate();
+    return `<button class="day${i === 1 ? ' today' : ''}" type="button" role="radio" aria-checked="${i === 2}" value="${wk[d.getDay()]} ${n} June" aria-label="${wk[d.getDay()]} ${n} June"${[2, 5, 6].includes(i) ? ' data-marked="workout planned"' : ''}><span>${wk[d.getDay()]}</span><span>${n}</span></button>`;
+  }).join('');
+  V.init($('#gp-c-days').parentNode);
+  let day = 'Tue 9 June', slot = '9:00';
+  const sum = () => { $('#gp-c-sum').textContent = `${day.split(' ')[0]}, ${slot}`; $('#gp-c-pick').textContent = day; };
+  $('#gp-c-days').addEventListener('v:day', e => { day = e.detail.value; sum(); });
+  $('#gp-c-slots').addEventListener('change', e => { slot = e.detail.value; sum(); });
+  $('#gp-c-book').addEventListener('click', e => { V.busy(e.currentTarget, 600, { tick: true }).then(() => snack(pc, { title: `Booked ${day}, ${slot}`, icon: 'ri-check-line' })); });
+  $('#gp-c-promo').addEventListener('click', () => snack(pc, { title: 'Sunrise walks start on 20 June' }));
+  $('#gp-c-goals').addEventListener('click', () => snack(pc, { title: 'Goals live in the full app' }));
+  $$('#gp-c .rail-card:not(.media), #gp-c .tile, #gp-c .quick > button').forEach(b => { if (b.tagName === 'BUTTON') b.addEventListener('click', () => snack(pc, { title: (b.querySelector('.rail-card-label, .tile-label, .tile-title, .quick-well + span') || b).textContent.trim() })); });
+  $$('#gp-c a[data-go]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  // The year figure rolls up each time Saved opens (V.ticker on the number span, so the unit stays).
+  $('#gp-c').addEventListener('v:screen', e => { if (e.detail.screen === 'saved') { const y = $('#gp-c-year'); y._val = 0; V.ticker(y, 412.6, { decimals: 1, duration: V.MOTION.stage }); } });
+  $$('#gp-c .tile.photo .float-btn').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.firstElementChild.className = on ? 'ri-heart-3-fill' : 'ri-heart-3-line'; snack(pc, { title: on ? 'Saved again' : 'Removed from saved' }); }));
+  V.ring($('#g-ring'), { value: 0.72, size: 72, stroke: 9 });
+  calendar($('#g-cal'), { range: true, onChange: ({ start, end }) => { const f = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); $('#g-cal-out').textContent = end ? `${f(start)} to ${f(end)}, ${Math.round((end - start) / 864e5)} nights.` : `${f(start)}. Now pick a check-out day.`; } });
+  V.command([
+    { group: 'Go to', label: 'Buttons', icon: 'ri-cursor-line', run: () => location.hash = '#buttons' },
+    { group: 'Go to', label: 'Charts', icon: 'ri-line-chart-line', run: () => location.hash = '#charts' },
+    { group: 'Go to', label: 'Phone', icon: 'ri-smartphone-line', run: () => location.hash = '#phone' },
+    { group: 'Actions', label: 'Switch theme', icon: 'ri-contrast-2-line', kbd: 'T', run: () => V.setTheme(document.documentElement.dataset.theme === 'night' ? 'dawn' : 'night', true) },
+    { group: 'Actions', label: 'Show a toast', icon: 'ri-notification-3-line', run: () => toast('Hello from the palette') }
+  ]);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const front = [18, 22, 20, 27, 25, 31, 29, 36, 34, 41, 39, 46];
+  V.redraw(() => {
+    V.area($('#g-area'), { series: [front.map(v => v * 1.9), front.map(v => v * 1.4), front], labels: months.map((m, i) => i % 2 ? '' : m), mark: 9, format: i => `${months[i]}: $${front[i]}k` });
+    V.bars($('#g-bars'), [22, 31, 28, 40, 36, 48, 42.5], { labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], on: [3], lum: 5 });
+    V.spark($('#g-spark'), [240, 232, 251, 228, 236, 219, 224, 212], { fill: true, lum: true });
+    V.planes($('#g-planes'), { seed: 5, layers: 4 });
+    V.planes($('#gp-hero'), { seed: 3, layers: 5 });
+    V.planes($('#gp-booked-art'), { seed: 21, layers: 5 });
+    $$('#gp-c .gp-c-media').forEach(s => V.planes(s, { seed: +s.dataset.seed, layers: 4 }));
+    V.planes($('#gp-c-promo-art'), { seed: 41, layers: 4 });
+    ['#gp-p1', '#gp-p2', '#gp-p3'].forEach((s, i) => V.planes($(s), { seed: 8 + i, layers: 4 }));
+  });
+</script>
+</body>
+</html>

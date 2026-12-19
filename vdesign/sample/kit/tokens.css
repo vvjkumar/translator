@@ -1,0 +1,154 @@
+/* vdesign round 4 kit: tokens.
+   Two themes, Dawn (light) and Night (dark). Values are the ones approved on the round 2 board.
+   Every theme defines the same set of variables. */
+
+:root {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display-weight: 800; --display-track: -0.04em; --body-track: -0.005em;
+
+  --r-card: 22px; --r-ctl: 999px; --r-in: 14px; --r-md: 10px; --r-sm: 999px;
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-1: 120ms; --t-2: 200ms; --t-3: 320ms; --t-4: 520ms;
+  /* Round 4 motion tokens. V.MOTION in kit.js mirrors these in seconds. */
+  --m-fast: 120ms; --m-base: 220ms; --m-slow: 360ms; --m-stage: 900ms;
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+}
+
+html[data-theme="dawn"] {
+  color-scheme: light;
+  --background: oklch(0.962 0.028 181);
+  --foreground: oklch(0.2 0.042 205);
+  --card: oklch(0.996 0.005 181);
+  --muted: oklch(0.932 0.042 181);
+  --muted-foreground: oklch(0.42 0.055 195);
+  --accent: oklch(0.89 0.066 181);
+  --primary: oklch(0.386 0.063 188);
+  --primary-foreground: oklch(0.975 0.02 180);
+  --secondary: oklch(0.89 0.066 181);
+  --secondary-foreground: oklch(0.2 0.042 205);
+  --border: oklch(0.89 0.06 181);
+  --border-strong: oklch(0.76 0.09 183);
+  --input: oklch(0.94 0.038 181);
+  --ring: oklch(0.386 0.063 188 / .45);
+  --sidebar: oklch(0.925 0.046 181);
+
+  --luminary: oklch(0.74 0.16 45);
+  --luminary-foreground: oklch(0.2 0.042 205);
+  --ember: oklch(0.6 0.19 18);
+  --ember-ink: oklch(0.47 0.16 18);
+  --caution: oklch(0.8 0.11 85);
+  --caution-ink: oklch(0.46 0.09 78);
+  --positive: oklch(0.38 0.07 186);
+
+  --chart-1: oklch(0.86 0.09 181);
+  --chart-2: oklch(0.66 0.12 184);
+  --chart-3: oklch(0.34 0.062 192);
+
+  --sky: oklch(0.915 0.055 72);
+  --sky-glow: oklch(0.985 0.045 95);
+  --sun: oklch(0.72 0.17 42);
+  --cloud: oklch(0.965 0.028 75);
+  --ridge-1: oklch(0.79 0.07 188);
+  --ridge-2: oklch(0.68 0.098 186);
+  --ridge-3: oklch(0.555 0.1 186);
+  --ridge-4: oklch(0.42 0.076 189);
+  --ridge-5: oklch(0.265 0.048 197);
+  --water: oklch(0.86 0.075 66);
+
+  --feature: oklch(0.27 0.05 200);
+  --feature-2: oklch(0.33 0.058 197);
+  --feature-3: oklch(0.39 0.064 194);
+  --on-feature: oklch(0.975 0.015 182);
+  --on-feature-muted: oklch(0.82 0.05 186);
+
+  --device: oklch(0.2 0.042 205);
+  --scrim: oklch(0.2 0.042 205 / .42);
+  --shadow-float: 0 14px 28px -16px oklch(0.25 0.06 200 / .34);
+
+  /* Derived tokens (round 4): built from the ones above, never new literals. */
+  --danger: var(--ember-ink);
+  --danger-foreground: var(--card);
+  --focus: var(--primary);
+  --control-edge: color-mix(in oklch, var(--muted-foreground) 72%, var(--card));
+  --avatar-2-foreground: var(--foreground);
+}
+
+html[data-theme="night"] {
+  color-scheme: dark;
+  --background: oklch(0.205 0.04 216);
+  --foreground: oklch(0.97 0.012 185);
+  --card: oklch(0.25 0.046 213);
+  --muted: oklch(0.295 0.052 210);
+  --muted-foreground: oklch(0.77 0.04 198);
+  --accent: oklch(0.345 0.058 207);
+  --primary: oklch(0.88 0.1 176);
+  --primary-foreground: oklch(0.2 0.04 215);
+  --secondary: oklch(0.345 0.058 207);
+  --secondary-foreground: oklch(0.97 0.012 185);
+  --border: oklch(0.345 0.058 207);
+  --border-strong: oklch(0.44 0.062 203);
+  --input: oklch(0.295 0.052 210);
+  --ring: oklch(0.88 0.1 176 / .5);
+  --sidebar: oklch(0.172 0.035 219);
+
+  --luminary: oklch(0.88 0.1 176);
+  --luminary-foreground: oklch(0.2 0.04 215);
+  --ember: oklch(0.76 0.14 46);
+  --ember-ink: oklch(0.84 0.11 52);
+  --caution: oklch(0.83 0.11 90);
+  --caution-ink: oklch(0.87 0.1 92);
+  --positive: oklch(0.88 0.1 172);
+
+  --chart-1: oklch(0.36 0.055 205);
+  --chart-2: oklch(0.56 0.09 192);
+  --chart-3: oklch(0.86 0.11 176);
+
+  --sky: oklch(0.31 0.052 207);
+  --sky-glow: oklch(0.66 0.11 180);
+  --sun: oklch(0.965 0.06 165);
+  --cloud: oklch(0.39 0.06 200);
+  --ridge-1: oklch(0.41 0.068 193);
+  --ridge-2: oklch(0.345 0.06 199);
+  --ridge-3: oklch(0.285 0.052 205);
+  --ridge-4: oklch(0.245 0.046 211);
+  --ridge-5: oklch(0.195 0.038 217);
+  --water: oklch(0.52 0.088 186);
+
+  --feature: oklch(0.345 0.058 207);
+  --feature-2: oklch(0.39 0.06 205);
+  --feature-3: oklch(0.44 0.062 203);
+  --on-feature: oklch(0.97 0.012 185);
+  --on-feature-muted: oklch(0.77 0.04 198);
+
+  --device: oklch(0.12 0.024 222);
+  --scrim: oklch(0.1 0.03 222 / .6);
+  --shadow-float: 0 16px 30px -16px oklch(0.06 0.03 230 / .8);
+
+  /* Derived tokens (round 4): built from the ones above, never new literals. */
+  --danger: var(--ember);
+  --danger-foreground: var(--primary-foreground);
+  --focus: var(--primary);
+  --control-edge: color-mix(in oklch, var(--muted-foreground) 72%, var(--card));
+  /* var(--primary-foreground) alone measures 4.04:1 on --chart-2; deepened toward black it reaches 4.67:1. */
+  --avatar-2-foreground: color-mix(in oklch, var(--primary-foreground) 40%, black);
+}
+
+/* The featured block: one per view. It remaps the palette for everything inside it.
+   Dawn: the night palette inside the light page, with the coral light. Night: one tone step up. */
+.feature {
+  --card: var(--feature); --muted: var(--feature-2); --accent: var(--feature-3);
+  --border: var(--feature-3); --border-strong: var(--feature-3); --input: var(--feature-2);
+  --foreground: var(--on-feature); --muted-foreground: var(--on-feature-muted);
+  --primary: var(--luminary); --primary-foreground: var(--luminary-foreground);
+  --secondary: var(--feature-3); --secondary-foreground: var(--on-feature);
+  --positive: var(--luminary);
+  --ring: color-mix(in oklch, var(--luminary) 55%, transparent);
+  /* Derived tokens again, so they resolve against the remapped values above, not the page's. */
+  --focus: var(--primary);
+  /* 85% (not 72%): the feature's control fill is close to its card, so the edge needs more weight to reach 3:1. */
+  --control-edge: color-mix(in oklch, var(--muted-foreground) 85%, var(--card));
+  background: var(--feature); color: var(--on-feature);
+}

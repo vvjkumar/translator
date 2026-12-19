@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parley</title>
+<!-- The vdesign sample for Parley, a live two-way speech translator. Mobile surface only; the build is Expo
+     (web + Android APK). Built on the kit; app code lives in the vd:css / vd:mobile / vd:js slots. -->
+<script>document.documentElement.dataset.theme = (() => { try { return localStorage.getItem('vd3-theme'); } catch (e) {} })() || 'dawn';</script>
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="vendor/remixicon.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/palette.css">
+<script src="kit/palette.js"></script>
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/stage.css">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="app.css">
+<style>
+/* vd:css */
+/* ── Live tab hero: the language pair ── */
+.phone .pl-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 4px; }
+.phone .pl-lang { display: grid; gap: 4px; text-align: start; min-height: 64px; padding: 10px 14px; border-radius: 18px; background: var(--feature-2); color: var(--on-feature); }
+.phone .pl-lang:last-child { text-align: end; }
+.phone .pl-lang-k { font-family: var(--font-mono); font-size: 13px; color: var(--on-feature-muted); }
+.phone .pl-lang-v { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone .pl-hero-sub { font-size: 15px; color: var(--on-feature-muted); display: flex; align-items: center; gap: 8px; }
+.phone .pl-start { margin-top: 4px; }
+/* Like kit M14: with a sheet open, the hero's lit button steps down so the sheet's action is the one light */
+.phone .phone-screen:has(> .sheet[data-open]) > .screen .feature .btn.primary {
+  background: var(--feature-2); color: var(--on-feature); --lip: color-mix(in oklch, var(--feature-2) 74%, black);
+}
+
+/* Phrasebook rail: the phrase in their language as the title */
+.phone .pl-phrase .rail-card-title { font-size: 17px; }
+
+/* Recent lines: a language code in the row icon */
+.phone .pl-code { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+
+/* ── Live session (.screen.feature) ── */
+.phone .pl-live-body { display: flex; flex-direction: column; gap: 16px; }
+.phone .pl-live-top { position: sticky; top: 0; z-index: 2; display: grid; gap: 12px; padding: 4px 0 12px; background: var(--background); box-shadow: 0 -48px 0 var(--background); }
+.phone .pl-detect { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; background: var(--feature-2); }
+.phone .pl-detect-k { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--on-feature-muted); }
+.phone .pl-detect-v { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--on-feature); }
+.phone .pl-level { display: flex; align-items: center; gap: 3px; height: 34px; }
+.phone .pl-level > span { width: 4px; height: 6px; border-radius: 2px; background: var(--on-feature); opacity: .8; transition: height var(--m-fast); }
+.phone .pl-clock { font-family: var(--font-mono); font-size: 13px; color: var(--on-feature-muted); text-align: end; }
+
+.phone .pl-stream { display: grid; gap: 20px; padding-bottom: 8px; }
+.phone .pl-empty { font-size: 16px; color: var(--on-feature-muted); }
+.phone .pl-line { display: grid; gap: 6px; }
+.phone .pl-line-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--on-feature-muted); }
+.phone .pl-line-meta .pl-t { margin-inline-start: auto; font-family: var(--font-mono); }
+/* The caption is the translation, streamed as the speaker talks; the words actually heard sit small beneath */
+.phone .pl-main { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--on-feature); min-height: 1.2em; }
+.phone .pl-src { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--on-feature-muted); display: flex; gap: 8px; align-items: baseline; }
+.phone .pl-line.partial .pl-main::after { content: ""; display: inline-block; width: 3px; height: .9em; margin-inline-start: 4px; vertical-align: -0.1em; background: var(--on-feature); animation: pl-caret 1s steps(1) infinite; }
+@keyframes pl-caret { 50% { opacity: 0; } }
+.phone[data-cap="m"] .pl-main { font-size: 22px; }
+.phone[data-cap="xl"] .pl-main { font-size: 34px; }
+.phone .pl-lag { font-family: var(--font-mono); font-size: 13px; color: var(--on-feature-muted); }
+
+.phone .pl-f2f { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; height: 500px; }
+.phone .pl-half { display: grid; align-content: start; gap: 10px; padding: 18px; border-radius: 22px; background: var(--feature-2); color: var(--on-feature); overflow: hidden; }
+.phone .pl-half.them { transform: rotate(180deg); }
+.phone .pl-half-k { font-family: var(--font-mono); font-size: 13px; color: var(--on-feature-muted); display: flex; gap: 8px; align-items: center; }
+.phone .pl-half-v { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.phone[data-cap="m"] .pl-half-v { font-size: 22px; }
+.phone[data-cap="xl"] .pl-half-v { font-size: 34px; }
+.phone .pl-live .actionbar > .btn.pl-big { width: 72px; height: 72px; padding: 0; border-radius: 50%; font-size: 28px; }
+.phone .pl-live[data-paused] .pl-level > span { opacity: .3; }
+
+/* Languages sheet */
+.phone .pl-sheet-note { font-size: 15px; color: var(--muted-foreground); margin: 4px 0 8px; }
+.phone .pl-native { font-size: 13px; color: var(--muted-foreground); }
+
+/* Payoff */
+.phone .pl-payoff-figure { margin-top: 8px; }
+</style>
+<!-- vd:head -->
+<script type="application/json" id="vd-photos">[
+  {"id": "photo-1763683944575", "url": "https://images.unsplash.com/photo-1763683944575-0cf4358bbb50", "alt": "People sharing various pizzas and appetizers at a table"},
+  {"id": "photo-1513682121497", "url": "https://images.unsplash.com/photo-1513682121497-80211f36a7d3", "alt": "People walking on a pedestrian crossing in a busy city"},
+  {"id": "photo-1543872084-c7", "url": "https://images.unsplash.com/photo-1543872084-c7bd3822856f", "alt": "Buildings lining narrow side streets"}
+]</script>
+<script>VPalette.apply('indigo-hour', { animate: false, persist: false })</script>
+</head>
+<body data-title="Parley">
+
+<!-- ═════════ Mobile ═════════ -->
+<main data-surface="mobile">
+  <div class="mobile-stage">
+    <div class="phone" data-phone id="pl-phone" data-cap="l">
+      <div class="phone-screen">
+        <div class="statusbar"><span></span><span><i class="ri-signal-wifi-3-fill" aria-hidden="true"></i><i class="ri-battery-2-charge-fill" aria-hidden="true"></i></span></div>
+<!-- vd:mobile -->
+
+        <!-- Live: the language pair is the hero, Start listening is the one light -->
+        <section class="screen" data-screen="live" data-tab data-active>
+          <div class="navbar large"><h2>Live</h2></div>
+          <div class="screen-body">
+            <div class="hero-head vp-hero">
+              <div class="hero-top">
+                <div class="hero-who"><span class="avatar" aria-hidden="true">VV</span><span><span class="hero-greet">Dzień dobry</span><span class="hero-name">Vishal</span></span></div>
+                <div><button class="icon-btn" type="button" aria-label="Offline packs" id="pl-offline-btn"><i class="ri-download-cloud-2-line" aria-hidden="true"></i></button></div>
+              </div>
+              <div class="pl-pair">
+                <button class="pl-lang" type="button" data-opens="#pl-langs" aria-label="Change the language you speak"><span class="pl-lang-k">You speak</span><span class="pl-lang-v" data-pl-you>English</span></button>
+                <button class="icon-btn" type="button" id="pl-swap" aria-label="Swap languages"><i class="ri-arrow-left-right-line" aria-hidden="true"></i></button>
+                <button class="pl-lang" type="button" data-opens="#pl-langs" aria-label="Change the language they speak"><span class="pl-lang-k">They speak</span><span class="pl-lang-v" data-pl-they>Polski</span></button>
+              </div>
+              <p class="pl-hero-sub"><i class="ri-voiceprint-line" aria-hidden="true"></i><span id="pl-hero-sub">Auto-detect is on. Either of you can talk first.</span></p>
+              <button class="btn primary lg block pl-start" type="button" data-pl-start="captions"><i class="ri-mic-fill" aria-hidden="true"></i><span>Start listening</span></button>
+              <div class="quick">
+                <button type="button" data-pl-start="f2f"><span class="quick-well"><i class="ri-user-shared-line" aria-hidden="true"></i></span><span>Face to face</span></button>
+                <button type="button" data-opens="#pl-langs"><span class="quick-well"><i class="ri-translate-2" aria-hidden="true"></i></span><span>Languages</span></button>
+                <button type="button" id="pl-swap-quick"><span class="quick-well"><i class="ri-arrow-left-right-line" aria-hidden="true"></i></span><span>Swap</span></button>
+                <button type="button" data-tab-go="profile"><span class="quick-well"><i class="ri-font-size" aria-hidden="true"></i></span><span>Caption size</span></button>
+              </div>
+            </div>
+
+            <div class="overlap">
+              <div class="section-head"><h3>Phrasebook</h3><small>Tap to say it</small></div>
+              <div class="rail lg" aria-label="Phrasebook">
+                <button class="rail-card media pl-phrase" type="button" data-pl-phrase="bill"><img data-photo="photo-1763683944575" alt=""><span class="rail-card-title" data-pl-phrase-t>Poproszę rachunek.</span><span class="rail-card-sub">Eating out · The bill, please.</span></button>
+                <button class="rail-card media pl-phrase" type="button" data-pl-phrase="stop"><img data-photo="photo-1513682121497" alt=""><span class="rail-card-title" data-pl-phrase-t>Gdzie jest najbliższy przystanek?</span><span class="rail-card-sub">Getting around · Where is the nearest stop?</span></button>
+                <button class="rail-card media pl-phrase" type="button" data-pl-phrase="square"><img data-photo="photo-1543872084-c7" alt=""><span class="rail-card-title" data-pl-phrase-t>Czy to droga na Rynek?</span><span class="rail-card-sub">Old town · Is this the way to the market square?</span></button>
+              </div>
+
+              <div class="section-head"><h3>This week</h3></div>
+              <div class="tiles c3 stats">
+                <div class="tile" data-tone="1"><span class="tile-value num" id="pl-wk-conv">4</span><span class="tile-label">Conversations</span></div>
+                <div class="tile" data-tone="2"><span class="tile-value num" id="pl-wk-min">52</span><span class="tile-label">Minutes</span></div>
+                <div class="tile" data-tone="3"><span class="tile-value num" id="pl-wk-lines">186</span><span class="tile-label">Lines</span></div>
+              </div>
+
+              <div class="section-head"><h3>Yesterday, tram 52</h3><small>Tap to hear it</small></div>
+              <div class="group">
+                <button class="row" type="button" data-pl-say="Czy ten tramwaj jedzie na Bronowice?" data-pl-say-lang="pl"><span class="row-icon lg" data-tone="1"><span class="pl-code">EN</span></span><span class="row-body"><span>Does this tram go to Bronowice?</span><span class="row-sub text">Czy ten tramwaj jedzie na Bronowice?</span></span><span class="row-value">18:42</span></button>
+                <button class="row" type="button" data-pl-say="Yes, but please get off at the last stop." data-pl-say-lang="en"><span class="row-icon lg" data-tone="2"><span class="pl-code">PL</span></span><span class="row-body"><span>Tak, ale proszę wysiąść na pętli.</span><span class="row-sub text">Yes, but please get off at the last stop.</span></span><span class="row-value">18:42</span></button>
+                <button class="row" type="button" data-pl-say="Ile to przystanków?" data-pl-say-lang="pl"><span class="row-icon lg" data-tone="1"><span class="pl-code">EN</span></span><span class="row-body"><span>How many stops is that?</span><span class="row-sub text">Ile to przystanków?</span></span><span class="row-value">18:43</span></button>
+                <button class="row" type="button" data-pl-say="Seven. About twenty minutes." data-pl-say-lang="en"><span class="row-icon lg" data-tone="2"><span class="pl-code">PL</span></span><span class="row-body"><span>Siedem. Około dwudziestu minut.</span><span class="row-sub text">Seven. About twenty minutes.</span></span><span class="row-value">18:43</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile: identity, stats trio, settings -->
+        <section class="screen" data-screen="profile" data-tab>
+          <div class="navbar large"><h2>Profile</h2></div>
+          <div class="screen-body">
+            <div class="identity">
+              <span class="avatar xl t3" aria-hidden="true">VV</span>
+              <h3 class="identity-name">Vishal Vijayakumar</h3>
+              <span class="identity-sub">Kraków · English ⇄ Polski</span>
+            </div>
+            <div class="tiles c3 stats">
+              <div class="tile" data-tone="1"><span class="tile-value num">37</span><span class="tile-label">Conversations</span></div>
+              <div class="tile" data-tone="2"><span class="tile-value num">6 h 20</span><span class="tile-label">Captioned</span></div>
+              <div class="tile" data-tone="3"><span class="tile-value num">1,412</span><span class="tile-label">Lines</span></div>
+            </div>
+            <div class="section-head"><h3>Captions</h3></div>
+            <div class="group">
+              <div class="row"><span class="row-icon lg" data-tone="1"><i class="ri-font-size" aria-hidden="true"></i></span><span class="row-body">Caption size</span><div class="seg" data-seg id="pl-size" aria-label="Caption size"><button data-value="m">M</button><button data-value="l" aria-selected="true">L</button><button data-value="xl">XL</button></div></div>
+              <div class="row"><span class="row-icon lg" data-tone="2"><i class="ri-volume-up-line" aria-hidden="true"></i></span><span class="row-body"><span>Speak translations aloud</span><span class="row-sub">Reads each finished line in the other language</span></span><label class="switch"><input type="checkbox" id="pl-aloud" aria-label="Speak translations aloud"><span class="track"></span></label></div>
+              <div class="row"><span class="row-icon lg" data-tone="soft"><i class="ri-sun-line" aria-hidden="true"></i></span><span class="row-body"><span>Keep the screen on</span><span class="row-sub">While a session is listening</span></span><label class="switch"><input type="checkbox" checked aria-label="Keep the screen on"><span class="track"></span></label></div>
+            </div>
+            <div class="section-head"><h3>App</h3></div>
+            <div class="group">
+              <div class="row"><span class="row-icon lg" data-tone="deep"><i class="ri-moon-line" aria-hidden="true"></i></span><span class="row-body">Night mode</span><label class="switch"><input type="checkbox" data-vp-night aria-label="Night mode"><span class="track"></span></label></div>
+              <button class="row" type="button" data-vp-options="English + Polski, 96 MB|English + Deutsch, 88 MB|English + Español, 91 MB|All four, 182 MB"><span class="row-icon lg" data-tone="3"><i class="ri-download-cloud-2-line" aria-hidden="true"></i></span><span class="row-body"><span>Offline packs</span><span class="row-sub">Captions keep working without signal</span></span><span class="row-value">English + Polski, 96 MB</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live session: a whole screen on the feature palette -->
+        <section class="screen feature pl-live" data-screen="session">
+          <div class="navbar"><span class="badge" id="pl-state"><span class="dot pos live"></span><span id="pl-state-t">Listening</span></span><span class="grow"></span><button class="btn ghost sm" type="button" id="pl-discard">Discard</button></div>
+          <div class="screen-body pl-live-body" id="pl-live-body">
+            <div class="pl-live-top">
+            <div class="seg block" data-seg id="pl-mode" aria-label="View"><button data-value="captions" aria-selected="true">Captions</button><button data-value="f2f">Face to face</button></div>
+            <div class="pl-detect">
+              <div><span class="pl-detect-k" id="pl-detect-k">Waiting for speech</span><span class="pl-detect-v" id="pl-detect-v">English or Polski</span></div>
+              <div><div class="pl-level" id="pl-level" aria-hidden="true"></div><div class="pl-clock"><span id="pl-clock">0:00</span> · <span class="pl-lag" id="pl-lag">lag 0.3 s</span></div></div>
+            </div>
+            </div>
+            <div id="pl-captions">
+              <div class="pl-stream" id="pl-stream" aria-live="polite"><p class="pl-empty" id="pl-empty">Start talking in either language. English is captioned in Polish and Polish in English, word by word while it is spoken.</p></div>
+            </div>
+            <div class="pl-f2f" id="pl-f2f" hidden>
+              <div class="pl-half them"><span class="pl-half-k"><span class="badge" data-tone="2" id="pl-f2f-them-code">PL</span><span id="pl-f2f-them-k">Tłumaczenie</span></span><span class="pl-half-v" id="pl-f2f-them">Proszę mówić. Tłumaczę na bieżąco.</span></div>
+              <div class="pl-half you"><span class="pl-half-k"><span class="badge" data-tone="1" id="pl-f2f-you-code">EN</span><span>For you</span></span><span class="pl-half-v" id="pl-f2f-you">Hold the phone between you. Their side reads upright for them.</span></div>
+            </div>
+          </div>
+          <div class="actionbar">
+            <button class="btn outline" type="button" id="pl-repeat"><i class="ri-volume-up-line" aria-hidden="true"></i>Repeat</button>
+            <button class="btn primary pl-big" type="button" id="pl-pause" data-round aria-label="Pause listening"><i class="ri-pause-fill" aria-hidden="true"></i></button>
+            <button class="btn outline" type="button" id="pl-end"><i class="ri-stop-fill" aria-hidden="true"></i>End</button>
+          </div>
+        </section>
+
+        <!-- Session summary: the payoff -->
+        <section class="screen payoff vp-payoff" data-screen="summary">
+          <div class="navbar"><span class="grow"></span><button class="btn ghost sm" type="button" data-tab-go="live">Not now</button></div>
+          <div class="screen-body">
+            <div class="payoff-art bleed vp-scene">
+              <span class="vp-sun"></span>
+              <svg data-planes="23" data-layers="3" data-amp="0.5" data-base="0.34" aria-hidden="true"></svg>
+            </div>
+            <h2 class="payoff-title">Understood, both ways.</h2>
+            <p class="payoff-sub" id="pl-sum-sub">Apteka Gemini, ul. Floriańska. Saturday 19 December.</p>
+            <div class="hero-figure pl-payoff-figure"><span class="hero-figure-value num" data-vp-ticker="8" id="pl-sum-lines">8</span><span class="hero-figure-sub">lines captioned and translated</span></div>
+            <div class="payoff-stats">
+              <div><b id="pl-sum-time">0:00</b><span>Duration</span></div>
+              <div><b id="pl-sum-switch">7</b><span>Language switches</span></div>
+              <div><b id="pl-sum-words">64</b><span>Words</span></div>
+            </div>
+          </div>
+          <div class="actionbar"><button class="btn luminary" type="button" id="pl-save" data-vp-done="Transcript saved" data-vp-done-desc="Apteka Gemini, 8 lines" data-vp-done-icon="ri-file-text-line" data-vp-then="live">Save transcript</button></div>
+        </section>
+
+        <nav class="tabbar" aria-label="Tabs">
+          <button data-tab-go="live"><i class="ri-mic-line"></i>Live</button>
+          <button data-tab-go="profile"><i class="ri-user-3-line"></i>Profile</button>
+        </nav>
+
+        <!-- Languages sheet -->
+        <div class="sheet" id="pl-langs" data-detents="60 88" aria-labelledby="pl-langs-t">
+          <div class="sheet-head"><button type="button" data-close>Cancel</button><h3 id="pl-langs-t">Languages</h3><span></span></div>
+          <p class="pl-sheet-note">Parley listens for both and works out who is speaking from the sound of each line.</p>
+          <div class="section-head"><h3>You speak</h3></div>
+          <div class="chips grid c2" role="radiogroup" aria-label="You speak" id="pl-you-chips">
+            <button class="chip" type="button" role="radio" aria-checked="true" value="en">English</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" value="pl">Polski</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" value="de">Deutsch</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" value="es">Español</button>
+          </div>
+          <div class="section-head"><h3>They speak</h3></div>
+          <div class="group" role="radiogroup" aria-label="They speak" id="pl-they-rows">
+            <button class="row" type="button" role="radio" aria-checked="true" value="pl"><span class="row-body"><span>Polski</span><span class="row-sub">Polish · offline pack ready</span></span><span class="check-mark" aria-hidden="true"></span></button>
+            <button class="row" type="button" role="radio" aria-checked="false" value="de"><span class="row-body"><span>Deutsch</span><span class="row-sub">German · offline pack ready</span></span><span class="check-mark" aria-hidden="true" hidden></span></button>
+            <button class="row" type="button" role="radio" aria-checked="false" value="es"><span class="row-body"><span>Español</span><span class="row-sub">Spanish · offline pack ready</span></span><span class="check-mark" aria-hidden="true" hidden></span></button>
+            <button class="row" type="button" role="radio" aria-checked="false" value="en"><span class="row-body"><span>English</span><span class="row-sub">English (UK) · offline pack ready</span></span><span class="check-mark" aria-hidden="true" hidden></span></button>
+          </div>
+          <div class="section-head"><h3>Detection</h3></div>
+          <div class="group">
+            <div class="row"><span class="row-icon lg" data-tone="2"><i class="ri-voiceprint-line" aria-hidden="true"></i></span><span class="row-body"><span>Auto-detect the speaker</span><span class="row-sub">Off: you take turns, starting with you</span></span><label class="switch"><input type="checkbox" id="pl-auto" checked aria-label="Auto-detect the speaker"><span class="track"></span></label></div>
+          </div>
+          <div class="actionbar"><button class="btn luminary" type="button" id="pl-lang-save">Use English ⇄ Polski</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="vp-notes">
+      <p class="eyebrow">Parley on a phone</p>
+      <h2 class="h2">Talk to the pharmacist. Read every word.</h2>
+      <ol class="try">
+        <li><span><b>Start listening</b> on Live. A pharmacy conversation in Kraków plays in. Your English is captioned in Polish and the pharmacist's Polish in English, live and about a word behind the speaker. What was actually heard sits small underneath.</span></li>
+        <li><span>Switch to <b>Face to face</b>: the top half turns upside down for the person across from you.</span></li>
+        <li><span><b>Pause</b>, tap <b>Repeat</b> to hear the last translation aloud, then <b>End</b> to see the summary.</span></li>
+        <li><span>Open <b>Languages</b> and pick Deutsch or Español. The phrasebook and the next session follow.</span></li>
+        <li><span>In <b>Profile</b>, change the caption size or switch to Night.</span></li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<script src="vendor/motion.js"></script>
+<script src="kit/kit.js"></script>
+<script src="kit/stage.js"></script>
+<script src="kit/charts.js"></script>
+<script src="app.js"></script>
+<script>
+/* vd:js */
+document.addEventListener('DOMContentLoaded', () => {
+  const V = window.V, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const phone = $('#pl-phone'), nav = V.phone(phone);
+
+  const LANGS = {
+    en: { name: 'English', tts: 'en-GB', tr: 'Translation', listen: 'Please go ahead. I am translating as you speak.' },
+    pl: { name: 'Polski', tts: 'pl-PL', tr: 'Tłumaczenie', listen: 'Proszę mówić. Tłumaczę na bieżąco.' },
+    de: { name: 'Deutsch', tts: 'de-DE', tr: 'Übersetzung', listen: 'Bitte sprechen Sie. Ich übersetze live.' },
+    es: { name: 'Español', tts: 'es-ES', tr: 'Traducción', listen: 'Hable, por favor. Traduzco en directo.' },
+  };
+  const SCRIPT = [
+    { who: 'you', en: 'Hi, do you have something for a sore throat?', pl: 'Dzień dobry, czy ma pani coś na ból gardła?', de: 'Hallo, haben Sie etwas gegen Halsschmerzen?', es: 'Hola, ¿tiene algo para el dolor de garganta?' },
+    { who: 'them', en: 'Yes, we have honey and lemon lozenges, or a throat spray.', pl: 'Tak, mamy pastylki z miodem i cytryną albo spray do gardła.', de: 'Ja, wir haben Lutschtabletten mit Honig und Zitrone oder ein Halsspray.', es: 'Sí, tenemos pastillas de miel y limón, o un espray para la garganta.' },
+    { who: 'you', en: 'Which one works faster?', pl: 'Który działa szybciej?', de: 'Was wirkt schneller?', es: '¿Cuál funciona más rápido?' },
+    { who: 'them', en: 'The spray works right away. Three times a day, no more.', pl: 'Spray działa od razu. Trzy razy dziennie, nie więcej.', de: 'Das Spray wirkt sofort. Dreimal täglich, nicht öfter.', es: 'El espray actúa enseguida. Tres veces al día, no más.' },
+    { who: 'you', en: "I'll take the spray, please. Can I pay by card?", pl: 'Poproszę spray. Czy mogę zapłacić kartą?', de: 'Ich nehme das Spray, bitte. Kann ich mit Karte zahlen?', es: 'Me llevo el espray, por favor. ¿Puedo pagar con tarjeta?' },
+    { who: 'them', en: "Of course. That's 18.90 złoty.", pl: 'Oczywiście. Razem 18,90 zł.', de: 'Natürlich. Das macht 18,90 Złoty.', es: 'Claro. Son 18,90 złotys.' },
+    { who: 'you', en: 'Thank you, have a nice day.', pl: 'Dziękuję, miłego dnia.', de: 'Danke, schönen Tag noch.', es: 'Gracias, que tenga un buen día.' },
+    { who: 'them', en: 'Thank you, you too. Get well soon!', pl: 'Dziękuję, wzajemnie. Dużo zdrowia!', de: 'Danke, gleichfalls. Gute Besserung!', es: 'Gracias, igualmente. ¡Que se mejore!' },
+  ];
+  const PHRASES = {
+    bill: { en: 'The bill, please.', pl: 'Poproszę rachunek.', de: 'Die Rechnung, bitte.', es: 'La cuenta, por favor.' },
+    stop: { en: 'Where is the nearest stop?', pl: 'Gdzie jest najbliższy przystanek?', de: 'Wo ist die nächste Haltestelle?', es: '¿Dónde está la parada más cercana?' },
+    square: { en: 'Is this the way to the market square?', pl: 'Czy to droga na Rynek?', de: 'Geht es hier zum Marktplatz?', es: '¿Por aquí se va a la plaza del mercado?' },
+  };
+  const pair = { you: 'en', they: 'pl', auto: true };
+  const draft = { you: 'en', they: 'pl' };
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  /* Speech out: the browser's own voices; the build uses expo-speech */
+  const say = (text, lang) => {
+    try {
+      if (!('speechSynthesis' in window)) throw 0;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = LANGS[lang].tts; speechSynthesis.speak(u);
+    } catch (e) {}
+    V.toast({ title: `Speaking in ${LANGS[lang].name}`, desc: text, icon: 'ri-volume-up-line' });
+  };
+
+  /* ── Pair: the hero, the phrasebook, the sheet button ── */
+  function renderPair() {
+    $$('[data-pl-you]').forEach(e => e.textContent = LANGS[pair.you].name);
+    $$('[data-pl-they]').forEach(e => e.textContent = LANGS[pair.they].name);
+    $('#pl-hero-sub').textContent = pair.auto ? 'Auto-detect is on. Either of you can talk first.' : 'Taking turns, starting with you.';
+    $$('[data-pl-phrase]').forEach(c => { $('[data-pl-phrase-t]', c).textContent = PHRASES[c.dataset.plPhrase][pair.they]; });
+    $('.identity-sub').textContent = `Kraków · ${LANGS[pair.you].name} ⇄ ${LANGS[pair.they].name}`;
+  }
+  const swap = () => { [pair.you, pair.they] = [pair.they, pair.you]; renderPair(); V.haptic('selection');
+    V.toast({ title: `${LANGS[pair.you].name} ⇄ ${LANGS[pair.they].name}`, desc: 'You now speak ' + LANGS[pair.you].name, icon: 'ri-arrow-left-right-line' }); };
+  $('#pl-swap').addEventListener('click', swap);
+  $('#pl-swap-quick').addEventListener('click', swap);
+  $$('[data-pl-phrase]').forEach(c => c.addEventListener('click', () => say(PHRASES[c.dataset.plPhrase][pair.they], pair.they)));
+  $$('[data-pl-say]').forEach(r => r.addEventListener('click', () => say(r.dataset.plSay, r.dataset.plSayLang)));
+  $('#pl-offline-btn').addEventListener('click', () => V.toast({ title: 'Offline packs ready', desc: `${LANGS[pair.you].name} + ${LANGS[pair.they].name} work without signal`, icon: 'ri-download-cloud-2-line' }));
+
+  /* ── Languages sheet ── */
+  const sheet = $('#pl-langs'), youChips = $('#pl-you-chips'), theyRows = $('#pl-they-rows');
+  function renderDraft() {
+    $$('.chip', youChips).forEach(c => c.setAttribute('aria-checked', String(c.value === draft.you)));
+    $$('.row', theyRows).forEach(r => { const on = r.value === draft.they; r.setAttribute('aria-checked', String(on)); $('.check-mark', r).hidden = !on; });
+    $('#pl-lang-save').textContent = `Use ${LANGS[draft.you].name} ⇄ ${LANGS[draft.they].name}`;
+  }
+  $$('[data-opens="#pl-langs"]').forEach(b => b.addEventListener('click', () => { draft.you = pair.you; draft.they = pair.they; $('#pl-auto').checked = pair.auto; renderDraft(); }));
+  youChips.addEventListener('change', e => { const v = e.detail && e.detail.value; if (!v) return; if (v === draft.they) draft.they = draft.you; draft.you = v; renderDraft(); });
+  $$('.row', theyRows).forEach(r => r.addEventListener('click', () => { if (r.value === draft.you) draft.you = draft.they; draft.they = r.value; V.haptic('selection'); renderDraft(); }));
+  $('#pl-lang-save').addEventListener('click', () => {
+    pair.you = draft.you; pair.they = draft.they; pair.auto = $('#pl-auto').checked; renderPair(); V.close(sheet);
+    setTimeout(() => V.toast({ title: `${LANGS[pair.you].name} ⇄ ${LANGS[pair.they].name}`, desc: pair.auto ? 'Auto-detect on' : 'Taking turns', icon: 'ri-translate-2' }), 50);
+  });
+
+  /* ── Caption size ── */
+  $('#pl-size').addEventListener('change', e => { phone.dataset.cap = e.detail.value; });
+
+  /* ── Live session: a scripted pharmacy conversation stands in for the microphone ── */
+  const live = $('.pl-live'), stream = $('#pl-stream'), body = $('#pl-live-body'), level = $('#pl-level');
+  for (let i = 0; i < 14; i++) level.appendChild(document.createElement('span'));
+  const bars = [...level.children];
+  let S = null, timer = null;
+
+  function reset(mode) {
+    clearInterval(timer);
+    S = { running: true, t: 0, idx: 0, phase: 'gap', n: 0, w: 0, words: [], el: null, prev: null, switches: 0, wordCount: 0, last: null };
+    $$('.pl-line', stream).forEach(l => l.remove());
+    $('#pl-empty').hidden = false;
+    $('#pl-clock').textContent = '0:00';
+    setDetect('Waiting for speech', `${LANGS[pair.you].name} or ${LANGS[pair.they].name}`);
+    $('#pl-f2f-them-code').textContent = pair.they.toUpperCase(); $('#pl-f2f-you-code').textContent = pair.you.toUpperCase();
+    $('#pl-f2f-them-k').textContent = LANGS[pair.they].tr;
+    $('#pl-f2f-them').textContent = LANGS[pair.they].listen;
+    $('#pl-f2f-you').textContent = 'Hold the phone between you. Their side reads upright for them.';
+    $('#pl-mode').select(mode, true, true); showMode(mode);
+    setPaused(false);
+    timer = setInterval(tick, 120);
+  }
+  function setDetect(k, v) { $('#pl-detect-k').textContent = k; $('#pl-detect-v').textContent = v; }
+  function setPaused(p) {
+    S.running = !p; live.toggleAttribute('data-paused', p);
+    $('#pl-state-t').textContent = p ? 'Paused' : 'Listening';
+    $('#pl-state .dot').classList.toggle('live', !p);
+    const b = $('#pl-pause'); b.innerHTML = `<i class="${p ? 'ri-mic-fill' : 'ri-pause-fill'}" aria-hidden="true"></i>`;
+    b.setAttribute('aria-label', p ? 'Resume listening' : 'Pause listening');
+  }
+  function showMode(m) { $('#pl-captions').hidden = m !== 'captions'; $('#pl-f2f').hidden = m !== 'f2f'; }
+  $('#pl-mode').addEventListener('change', e => showMode(e.detail.value));
+
+  function tick() {
+    if (!S || !S.running) { bars.forEach(b => b.style.height = '6px'); return; }
+    S.t += 0.12; $('#pl-clock').textContent = fmt(S.t);
+    const speaking = S.phase === 'words';
+    bars.forEach(b => b.style.height = (speaking ? 8 + Math.random() * 26 : 4 + Math.random() * 5) + 'px');
+    if (S.idx >= SCRIPT.length) { if (S.phase !== 'done') { S.phase = 'done'; setDetect('Waiting for speech', `${LANGS[pair.you].name} or ${LANGS[pair.they].name}`); } return; }
+    const line = SCRIPT[S.idx], src = line.who === 'you' ? pair.you : pair.they, dst = line.who === 'you' ? pair.they : pair.you;
+    S.n++;
+    if (S.phase === 'gap' && S.n >= 7) {
+      S.phase = 'words'; S.n = 0; S.w = 0; S.words = line[src].split(' ');
+      setDetect(pair.auto ? 'Detected' : (line.who === 'you' ? 'Your turn' : 'Their turn'), LANGS[src].name);
+      $('#pl-empty').hidden = true;
+      const el = document.createElement('div'); el.className = 'pl-line partial';
+      el.innerHTML = `<div class="pl-line-meta"><span class="badge" data-tone="${line.who === 'you' ? 1 : 2}">${src.toUpperCase()} → ${dst.toUpperCase()}</span><span>${line.who === 'you' ? 'You' : 'Them'}</span><span class="pl-t">${fmt(S.t)}</span></div><p class="pl-main" lang="${dst}"></p><p class="pl-src" lang="${src}"><span class="badge outline">${src.toUpperCase()}</span><span></span></p>`;
+      stream.appendChild(el); S.el = el; S.tw = line[dst].split(' ');
+    } else if (S.phase === 'words' && S.n % 2 === 0) {
+      /* Heard words and translated words stream together; the translation trails by about one word (~0.3 s) */
+      S.w++;
+      const heard = S.words.slice(0, S.w).join(' ');
+      const shown = Math.max(0, Math.min(S.tw.length, Math.round((S.w - 1) / S.words.length * S.tw.length)));
+      const tr = S.tw.slice(0, shown).join(' ');
+      $('.pl-src span:last-child', S.el).textContent = heard;
+      $('.pl-main', S.el).textContent = tr;
+      $('#pl-lag').textContent = `lag ${(0.24 + Math.random() * 0.14).toFixed(1)} s`;
+      body.scrollTop = body.scrollHeight;
+      if (line.who === 'you') $('#pl-f2f-them').textContent = tr || '…'; else $('#pl-f2f-you').textContent = tr || '…';
+      if (S.w >= S.words.length) { S.phase = 'hold'; S.n = 0; }
+    } else if (S.phase === 'hold' && S.n >= 2) {
+      S.el.classList.remove('partial');
+      $('.pl-main', S.el).textContent = line[dst];
+      body.scrollTop = body.scrollHeight;
+      if (line.who === 'you') $('#pl-f2f-them').textContent = line[dst]; else $('#pl-f2f-you').textContent = line[dst];
+      if (S.prev && S.prev !== src) S.switches++;
+      S.prev = src; S.wordCount += S.words.length; S.last = { text: line[dst], lang: dst };
+      if ($('#pl-aloud').checked) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(line[dst]); u.lang = LANGS[dst].tts; speechSynthesis.speak(u); } catch (e) {} }
+      S.idx++; S.phase = 'gap'; S.n = 0;
+    }
+  }
+
+  $$('[data-pl-start]').forEach(b => b.addEventListener('click', () => { reset(b.dataset.plStart); nav.push('session'); }));
+  $('#pl-pause').addEventListener('click', () => { setPaused(S.running); V.haptic('light'); });
+  $('#pl-repeat').addEventListener('click', () => {
+    if (S && S.last) say(S.last.text, S.last.lang);
+    else V.toast({ title: 'Nothing translated yet', desc: 'Repeat plays the last finished line', icon: 'ri-volume-up-line' });
+  });
+  $('#pl-discard').addEventListener('click', async () => {
+    const v = await V.actions($('#pl-discard'), { title: 'Discard this session?', items: [{ label: 'Discard session', value: 'discard', icon: 'ri-delete-bin-line', tone: 'danger' }] });
+    if (v !== 'discard') return;
+    clearInterval(timer); S = null; nav.pop();
+    setTimeout(() => V.toast({ title: 'Session discarded', icon: 'ri-delete-bin-line' }), 50);
+  });
+  $('#pl-end').addEventListener('click', () => {
+    clearInterval(timer);
+    const lines = S.idx, dur = fmt(S.t);
+    $('#pl-sum-lines').dataset.vpTicker = lines; $('#pl-sum-lines').textContent = lines;
+    $('#pl-sum-time').textContent = dur; $('#pl-sum-switch').textContent = S.switches; $('#pl-sum-words').textContent = S.wordCount;
+    $('#pl-save').dataset.vpDoneDesc = `Apteka Gemini, ${lines} ${lines === 1 ? 'line' : 'lines'}, ${LANGS[pair.you].name} ⇄ ${LANGS[pair.they].name}`;
+    nav.push('summary');
+  });
+  $('#pl-save').addEventListener('click', () => {
+    const c = $('#pl-wk-conv'), l = $('#pl-wk-lines'), m = $('#pl-wk-min');
+    V.ticker(c, +c.textContent + 1); V.ticker(l, +l.textContent + (+$('#pl-sum-lines').textContent)); V.ticker(m, +m.textContent + Math.max(1, Math.round(S ? S.t / 60 : 1)));
+  });
+  /* Leaving the session by tab or back stops the microphone */
+  phone.addEventListener('v:screen', e => { if (e.detail.from === 'session' && e.detail.screen !== 'summary') { clearInterval(timer); } });
+
+  renderPair();
+});
+</script>
+</body>
+</html>

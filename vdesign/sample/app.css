@@ -1,0 +1,29 @@
+/* The sample's own frame: the notes beside the phone and the desktop shell (brand, user, top bar).
+   Pattern rules live in patterns.css; this app's own rules go in the page's style slot. Tokens only. */
+
+/* ───────── Mobile: notes beside the phone ───────── */
+.vp-notes { max-width: 320px; padding-top: 64px; display: grid; gap: 14px; align-content: start; }
+.vp-notes .try { padding-top: 10px; max-width: none; }
+@media (max-width: 759.98px) {
+  .vp-notes { padding-top: 0; max-width: 340px; width: 100%; padding-inline: 8px; }
+}
+
+/* ───────── Desktop: shell ───────── */
+.vp-brand { padding: 4px 8px 14px; }
+.vp-user {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: var(--r-in);
+  background: var(--card);
+}
+.vp-user .grow { display: grid; line-height: 1.25; font-size: 13.5px; }
+.vp-top { gap: 14px; padding: 16px 20px 10px; flex: none; }
+.vp-top-title { display: grid; gap: 3px; min-width: 0; }
+.vp-top-title > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-top-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.vp-top-actions:empty { display: none; }
+
+/* Narrow window (D8): the top bar never wraps or overflows; the title shortens, the sub line goes. */
+@media (max-width: 859.98px) {
+  .vp-top { flex-wrap: nowrap; padding: 10px 12px; gap: 8px; }
+  .vp-top-title > p { display: none; }
+  .vp-top .window-menu { min-width: 44px; min-height: 44px; }
+}
