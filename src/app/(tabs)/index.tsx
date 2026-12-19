@@ -8,6 +8,7 @@ import { display, family, text } from "../../theme/type";
 import { Button, ChipGrid, Group, IconButton, Row, SectionHead, Sheet, StatTiles, Switch, toast } from "../../components/vdesign";
 import { useStore } from "../../lib/store";
 import { LANGS, ORDER, type Lang } from "../../lib/langs";
+import { primeMic } from "../../lib/mic";
 
 const HELLO: Record<Lang, string> = { en: "Hello", pl: "Dzień dobry", de: "Guten Tag", es: "Hola" };
 
@@ -74,9 +75,9 @@ export default function Live() {
               </Text>
             </View>
             <Button variant="primary" size="lg" block icon="mic-fill" label="Start listening" style={{ marginTop: 14 }}
-              onPress={() => router.push({ pathname: "/session", params: { mode: "captions" } })} />
+              onPress={() => { primeMic(); router.push({ pathname: "/session", params: { mode: "captions" } }); }} />
             <View style={{ flexDirection: "row", marginTop: 16 }}>
-              <QuickAction icon="user-shared-line" label="Face to face" onPress={() => router.push({ pathname: "/session", params: { mode: "f2f" } })} />
+              <QuickAction icon="user-shared-line" label="Face to face" onPress={() => { primeMic(); router.push({ pathname: "/session", params: { mode: "f2f" } }); }} />
               <QuickAction icon="translate-2" label="Languages" onPress={openSheet} />
               <QuickAction icon="arrow-left-right-line" label="Swap" onPress={swap} />
               <QuickAction icon="font-size" label="Caption size" onPress={() => router.navigate("/profile")} />

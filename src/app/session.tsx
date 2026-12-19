@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Platform, ScrollView, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioStream, type AudioStreamBuffer } from "expo-audio";
+import { primeMic, useMic } from "../lib/mic";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import * as Haptics from "expo-haptics";
 import { FeatureScope, useTheme } from "../theme/ThemeProvider";
@@ -40,17 +40,17 @@ function Session() {
 
   /* Microphone: 16 kHz mono int16 PCM. The first buffer tells us the real rate; then the session opens. */
   const pending = useRef<{ rate: number } | null>(null);
-  const onBuffer = useCallback((b: AudioStreamBuffer) => {
-    const pcm = new Int16Array(b.data);
+  const onBuffer = useCallback((data: ArrayBuffer, sampleRate: number) => {
+    const pcm = new Int16Array(data);
     let sum = 0; for (let i = 0; i < pcm.length; i += 4) sum += (pcm[i] / 32768) ** 2;
     setLevel(Math.min(1, Math.sqrt(sum / (pcm.length / 4)) * 6));
     if (!live.current && pending.current) {
       pending.current = null;
-      open(b.sampleRate);
+      open(sampleRate);
     }
-    live.current?.push(new Uint8Array(b.data));
+    live.current?.push(new Uint8Array(data));
   }, []);
-  const { stream } = useAudioStream({ sampleRate: 16000, channels: 1, encoding: "int16", onBuffer });
+  const mic = useMic(onBuffer);
 
   const open = (rate: number) => {
     const s = new LiveSession(pair, {
@@ -66,21 +66,19 @@ function Session() {
     s.start();
   };
 
-  const stopMic = () => { try { stream.stop(); } catch {} };
+  const stopMic = () => mic.stop();
 
   const startListening = async () => {
     setError(null);
-    const perm = await requestRecordingPermissionsAsync();
-    if (!perm.granted) { setStatus("error"); setError("Parley needs the microphone to caption the conversation. Allow it in your settings, then try again."); return; }
-    try { await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true }); } catch {}
     setStatus("connecting");
     live.current = null;
     pending.current = { rate: 16000 };
-    try { await stream.start(); } catch (e) { setStatus("error"); setError(e instanceof Error ? e.message : "Could not open the microphone"); }
+    try { await mic.start(); }
+    catch (e) { pending.current = null; setStatus("error"); setError(e instanceof Error ? e.message : "Could not open the microphone"); }
   };
 
   const pause = () => {
-    if (status === "paused" || status === "error") { startListening(); Haptics.selectionAsync().catch(() => {}); return; }
+    if (status === "paused" || status === "error") { primeMic(); startListening(); Haptics.selectionAsync().catch(() => {}); return; }
     switchesRef.current = live.current?.switches ?? switchesRef.current;
     live.current?.stop(); live.current = null;
     stopMic(); setStatus("paused"); setLevel(0);
