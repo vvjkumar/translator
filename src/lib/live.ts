@@ -15,6 +15,9 @@ export type LiveHandlers = {
 };
 export type Pair = { you: Lang; they: Lang; auto: boolean };
 
+/* The caption is the model's last non-empty line: if it ever echoes the input first, the echo never shows. */
+const lastLine = (s: string) => s.split("\n").filter(l => l.trim()).pop() ?? "";
+
 const STT_MODEL = "elevenlabs/scribe-v2-realtime";
 
 /* A push-fed byte stream: the mic writes PCM chunks, the transcriber reads them. */
@@ -123,13 +126,13 @@ export class LiveSession {
         const nl = buf.indexOf("\n");
         if (nl < 0) continue;
         const code = buf.slice(0, nl).trim().toLowerCase() as Lang;
-        const body = buf.slice(nl + 1);
+        const body = lastLine(buf.slice(nl + 1));
         if (first && body) { first = false; this.h.onLag(Date.now() - t0); }
         this.direct(line, code);
         /* Keep the longer of old and new while a fresh partial streams in, so captions never blink shorter. */
         if (body.length >= line.tr.length * 0.7 || wasFinal) { line.tr = body; this.emit(); }
       }
-      line.tr = buf.slice(buf.indexOf("\n") + 1).trim() || line.tr;
+      line.tr = lastLine(buf.slice(buf.indexOf("\n") + 1)).trim() || line.tr;
       this.emit();
     } catch {
       /* aborted or network: the next text change asks again */

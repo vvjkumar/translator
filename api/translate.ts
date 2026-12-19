@@ -13,11 +13,15 @@ export async function POST(req: Request) {
     maxOutputTokens: 400,
     system:
       `You are a live interpreter between ${NAMES[a]} (${a}) and ${NAMES[b]} (${b}). ` +
-      `The user message is speech-to-text output, ${final ? "a complete utterance" : "an unfinished fragment still being spoken"}. ` +
-      `Line 1: only the code of the language it is spoken in, "${a}" or "${b}". ` +
-      `Line 2: its natural translation into the other language. ` +
-      `Translate only what is there; never finish an unfinished sentence; keep names and numbers; no quotes, notes or explanations.` +
-      (context?.length ? `\nEarlier in this conversation: ${context.join(" / ")}` : ""),
+      `The user message is speech-to-text output, ${final ? "a complete utterance" : "an unfinished fragment that is still being spoken"}. ` +
+      `Reply with exactly two lines and nothing else.\n` +
+      `Line 1: the code of the language the input is in: ${a} or ${b}.\n` +
+      `Line 2: the translation into the other language.\n` +
+      `Never repeat the input. Never add words the speaker has not said yet; an unfinished fragment gets an unfinished translation. ` +
+      `Keep names and numbers. No quotes, notes or explanations.\n` +
+      `Example (en/pl, unfinished): "Hi, do you have something for a sore" -> "en\nDzień dobry, czy ma pani coś na ból"\n` +
+      `Example (en/pl, complete): "Spray działa od razu." -> "pl\nThe spray works right away."` +
+      (context?.length ? `\nEarlier in this conversation (for context only, do not translate): ${context.join(" / ")}` : ""),
     prompt: text,
   });
   return result.toTextStreamResponse({ headers: { "cache-control": "no-store" } });
